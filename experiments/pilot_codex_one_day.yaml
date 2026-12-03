@@ -1,0 +1,10 @@
+experiment:
+  name: DYAD one-day Codex pilot
+  mode: llm
+  research_mode: exploratory
+  duration_days: 1
+  seed: 20261123
+conditions: [control_neutral]
+observer: {final_assessment: true}
+llm: {provider: codex, model: gpt-5.6-luna, effort: low, timeout_s: 120}
+observer_llm: {provider: codex, model: gpt-5.6-sol, effort: low, timeout_s: 120}

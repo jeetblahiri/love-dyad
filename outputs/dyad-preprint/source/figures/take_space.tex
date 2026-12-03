@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\begin{axis}[dyad axis,width=.94\linewidth,height=5.4cm,
+  xmin=0,xmax=60,ymin=4,ymax=33,
+  xtick={5,15,25,35,45,55},
+  xticklabels={1--10,11--20,21--30,31--40,41--50,51--60},
+  ytick={5,10,15,20,25,30},
+  xlabel={Simulated day bin},ylabel={Share of decisions choosing \texttt{take\_space} (\%)},
+  legend style={draw=none,fill=white,fill opacity=.85,text opacity=1,at={(.98,.05)},anchor=south east,font=\footnotesize,legend columns=2},
+  legend cell align=left]
+\addplot[color=tealblue,very thick,mark=*,mark size=1.8pt] table[x=day,y=secure]{figures/take_space.dat};
+\addlegendentry{Secure}
+\addplot[color=amber,very thick,mark=triangle*,mark size=2.1pt] table[x=day,y=anxious]{figures/take_space.dat};
+\addlegendentry{Anxious}
+\addplot[color=rust,very thick,mark=square*,mark size=1.7pt] table[x=day,y=avoidant]{figures/take_space.dat};
+\addlegendentry{Avoidant}
+\addplot[color=slate,thick,densely dashed,mark=o,mark size=1.8pt] table[x=day,y=neutral]{figures/take_space.dat};
+\addlegendentry{Neutral}
+\end{axis}
+\end{tikzpicture}

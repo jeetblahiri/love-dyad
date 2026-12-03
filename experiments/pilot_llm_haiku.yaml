@@ -1,0 +1,9 @@
+# Real-LLM behavioural pilot on a low-cost model (debug behaviour before the model audition).
+# Requires ANTHROPIC_API_KEY. Estimate first:  make estimate CONFIG=../experiments/pilot_llm_haiku.yaml
+experiment: {name: "DYAD LLM pilot (Haiku 5.5)", mode: "llm", research_mode: "exploratory", duration_days: 21, seed: 20261123}
+conditions: [control_neutral, secure_secure, anxious_anxious, avoidant_avoidant, anxious_avoidant, secure_anxious, secure_avoidant]
+assignment: {design: blocked_persona, blocks: 1, role_reversal_for_mixed_pairs: true}
+attachment: {channel: prompt, prompt_style: behavioral}
+llm: {provider: anthropic, model: claude-haiku-5-5, effort: low, max_output_tokens: 1500, prompt_caching: true, allow_refusal_fallback: false}
+observer_llm: {provider: anthropic, model: claude-sonnet-5-5, effort: low, max_output_tokens: 3000}
+budget: {max_total_usd: 15, per_run_usd: 3, pause_at_limit: true, warning_threshold: 0.8}

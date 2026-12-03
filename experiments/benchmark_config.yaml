@@ -1,0 +1,12 @@
+# Model-selection benchmark (brief §17). Candidates are configurable; never hardcode outdated ids.
+name: "DYAD model audition"
+scenario_variants: 2            # 50 base scenarios × 2 variants = 100 items
+profiles: [secure, anxious, avoidant, neutral]   # configuration sensitivity check
+candidates:
+  - {label: "mock-A", provider: mock, model: mock-parametric-v1}
+  - {label: "mock-B", provider: mock, model: mock-parametric-v1}
+  # - {label: "claude-opus-5-5", provider: anthropic, model: claude-opus-5-5, effort: low}
+  # - {label: "claude-sonnet-5-5", provider: anthropic, model: claude-sonnet-5-5, effort: low}
+  # - {label: "gpt-candidate", provider: openai, model: "FILL-frozen-model-id"}
+judge: {provider: mock, model: mock-parametric-v1}   # use a family different from the candidates
+budget_usd: 20

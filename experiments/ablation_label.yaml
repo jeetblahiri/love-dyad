@@ -1,0 +1,3 @@
+# Label-leakage ablation (improvement §2): explicit attachment labels in the prompt.
+experiment: {name: "DYAD ablation: explicit labels", mode: "mock", duration_days: 30, seed: 20261122}
+attachment: {channel: prompt, prompt_style: explicit_label}

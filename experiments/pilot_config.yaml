@@ -1,0 +1,101 @@
+# Project DYAD — default MOCK pilot (brief §36 + docs/spec_review_and_improvements.md).
+# Pilot defaults, not final scientific parameters. Editable via the dashboard (versioned).
+experiment:
+  name: "Project DYAD Initial Pilot"
+  mode: "mock"                 # mock | llm | replay
+  research_mode: "development"
+  duration_days: 30
+  seed: 20261122
+  matched_events: true
+  checkpoint_frequency: "window"
+  allow_resume: true
+
+conditions:                    # C0 neutral control added (improvement §2)
+  - control_neutral
+  - secure_secure
+  - anxious_anxious
+  - avoidant_avoidant
+  - anxious_avoidant
+  - secure_anxious
+  - secure_avoidant
+
+assignment:
+  design: "blocked_persona"    # improvement §3 (use "independent" for the brief's original design)
+  blocks: 1                    # = replications per condition
+  role_reversal_for_mixed_pairs: true
+  twin_runs: 1
+
+agents:
+  adult_age_min: 25
+  adult_age_max: 35
+  gender_mode: "stratified"
+  personality_randomized: true
+  biographies_randomized: true
+  shared_affinity_theme: "Human Experience Forum"
+  topic_pool: "broad"
+  independent_goals: true
+  independent_daily_routines: true
+
+attachment:
+  channel: "prompt"            # prompt | engine | both | none   (improvement §1)
+  prompt_style: "behavioral"   # behavioral | explicit_label     (improvement §2)
+  paraphrase_sets: 3
+
+simulation:
+  autonomous_initiation: true
+  fixed_message_quota: false
+  forced_relationship_development: false
+  forced_romance: false
+  forced_conflict: false
+  forced_reconciliation: false
+  allow_no_action: true
+  allow_declining_activities: true
+  allow_relationship_termination: true
+  max_turns_per_episode: 14
+  selection_temperature: 0.15
+  probes:
+    separation_reunion: {enabled: true, start_day: 12, duration_days: 3, counterbalance: true}
+
+memory:
+  enabled: true
+  mode: "full"                 # full | none (memory ablation, RQ4)
+  types: [working, episodic, semantic, relationship, self, prospective]
+  consolidation_frequency: "daily"
+  decay_enabled: true
+  retrieval_logging: true
+
+instruments:
+  enabled: true
+  schedule_days: [0, 7, 14, 21, 28]
+  reactive: false              # non-reactive measurement (improvement §6.2)
+
+observer:
+  enabled: true
+  blind_to_attachment: true
+  evidence_linked: true
+  feedback_to_agents: false
+
+analysis:
+  descriptive: true
+  longitudinal: true
+  inferential: false
+  bootstrap: true
+  trajectory_classification: true
+  multiple_comparison: "fdr_bh"
+
+llm:
+  provider: "mock"
+  model: "mock-parametric-v1"
+
+budget:
+  max_total_usd: 25
+  pause_at_limit: true
+  warning_threshold: 0.8
+
+logging:
+  log_every_llm_call: true
+  log_events: true
+  log_state_changes: true
+  log_memory_retrieval: true
+  log_prompt_versions: true
+  log_model_versions: true

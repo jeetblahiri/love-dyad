@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[dyad axis,width=.88\linewidth,height=5.65cm,xmin=-.85,xmax=1.78,ymin=.45,ymax=4.55,
+  xtick={-.5,0,.5,1,1.5},ytick={4,3,2,1},yticklabels={Anxious actor,Avoidant actor,Anxious partner,Avoidant partner},
+  xlabel={Difference from the secure reference (scale points)},
+  legend style={draw=none,fill=none,at={(.5,1.02)},anchor=south,legend columns=2,font=\footnotesize},xmajorgrids,ymajorgrids=false]
+\addplot[gray,densely dashed,forget plot] coordinates {(0,.45)(0,4.55)};
+\addplot[only marks,mark=*,tealblue,thick,mark size=2.6pt,error bars/.cd,x dir=both,x explicit]
+table[x=estimate,y=row,x error minus=low,x error plus=high]{figures/anxiety.dat};
+\addlegendentry{Reported anxiety}
+\addplot[only marks,mark=square*,rust,thick,mark size=2.4pt,error bars/.cd,x dir=both,x explicit]
+table[x=estimate,y=row,x error minus=low,x error plus=high]{figures/avoidance.dat};
+\addlegendentry{Reported avoidance}
+\end{axis}
+\end{tikzpicture}

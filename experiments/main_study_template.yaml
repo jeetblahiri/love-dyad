@@ -1,0 +1,11 @@
+# Confirmatory main-study TEMPLATE. Fill blocks from the power analysis; freeze model + prompts;
+# lock the protocol in the dashboard before launching. Use PostgreSQL for parallel runs.
+experiment: {name: "DYAD main study", mode: "llm", research_mode: "confirmatory", duration_days: 60, seed: 20270101}
+conditions: [control_neutral, secure_secure, anxious_anxious, avoidant_avoidant, anxious_avoidant, secure_anxious, secure_avoidant]
+assignment: {design: blocked_persona, blocks: 15, role_reversal_for_mixed_pairs: true, twin_runs: 1}
+attachment: {channel: prompt, prompt_style: behavioral, paraphrase_sets: 3}
+llm: {provider: anthropic, model: claude-opus-5-5, effort: low, max_output_tokens: 1500, prompt_caching: true}
+observer_llm: {provider: openai, model: "FILL-frozen-model-id", max_output_tokens: 3000}   # different family (§6.3)
+instruments: {item_set: dyad_default_v1}   # replace with validated instruments for confirmatory work
+analysis: {inferential: true, multiple_comparison: holm, min_dyads_per_condition_for_inference: 10}
+budget: {max_total_usd: 2500, per_run_usd: 40, pause_at_limit: true}

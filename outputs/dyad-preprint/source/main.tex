@@ -1,0 +1,316 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,array,tabularx,longtable,caption,xcolor,pgfplots}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{tealblue}{HTML}{185A61}
+\definecolor{rust}{HTML}{A54728}
+\definecolor{amber}{HTML}{C68218}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{shade}{HTML}{E8E5DD}
+\usepackage[colorlinks=true,allcolors=tealblue]{hyperref}
+\hypersetup{pdftitle={Attachment and Self-Restraint Under Optional Contact in Language Model Simulations},pdfauthor={Jeet Bandhu Lahiri},pdfsubject={A 60-day simulation of 150 language model pairs under optional contact},pdfkeywords={language models, social simulation, attachment, optional contact, self-regulation, interpersonal behavior}}
+\pgfplotsset{compat=1.18,dyad axis/.style={axis lines=left,axis line style={gray!65},tick style={gray!65},tick align=outside,
+  ymajorgrids,grid style={gray!20},tick label style={font=\footnotesize},label style={font=\small},
+  scaled ticks=false,every axis plot/.append style={line join=round}}}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{1.25em}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\renewcommand{\bibfont}{\small\raggedright}
+\setlength{\bibsep}{4pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\floatpagefraction}{.88}
+\renewcommand{\textfraction}{.12}
+\raggedbottom
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input tables/#1.tex }
+\makeatother
+\title{Attachment and Self-Restraint Under Optional Contact\\in Language Model Simulations}
+\author{Jeet Bandhu Lahiri\\[3pt]
+School of Computing and Electrical Engineering\\
+Indian Institute of Technology Mandi}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Language models given behavioral descriptions of anxious, avoidant, or secure attachment answer relationship questionnaires in character, yet standard evaluations compel a reply on every turn and omit the competing demands of ordinary life. To test whether prompted dispositions organize voluntary interaction when contact is genuinely optional, DYAD placed 15 matched pairs of GPT-5.6 Luna agents through 60 simulated days of work schedules, personal routines, asynchronous messaging, and interpretable silence across seven attachment pairings, including role-reversed mixed pairs (150 runs; 9,000 pair-days; 5,653 messages). None of 69 testable prespecified pair-level comparisons survived a 5\% false-discovery threshold (smallest adjusted $p=0.597$), and two blinded GPT-6.2 Astra reviewers agreed on companionship in 77 histories, ambiguity in 1, and clear romantic interest in none ($\kappa=0.873$). Tracing all 79,166 actor calls across self-report, private deliberation, and observable action explains why. Paired differences between insecure and secure assignments exceeded $d_z = 5$ on questionnaires (which omitted shared history and correlated at $r=-0.095$ with message volume), remained around $d_z = 0.6$ to $1.0$ in private appraisals and deliberations, and vanished on anxious outreach ($d_z = -0.09$ for initiations; $d_z = 0.06$ for following up on an unanswered text). Waiting on an unanswered message, anxious agents privately registered disappointment yet warned themselves in 52.3\% of windows against chasing, pushing, or hovering. This pattern mirrors early human acquaintanceship, where rejection-sensitive individuals often hold back to preserve face, rendering outward silence ambiguous between worried hesitation and genuine detachment; unlike human partners, however, the simulated agents never let longing or frustration override composure. Code and study materials are available at \url{https://github.com/jeetblahiri/love-dyad}.
+\end{abstract}
+
+\section{Introduction}
+
+Give a pretrained language model a short description of someone who worries about being forgotten, hand it a seven-point rating scale, and it will endorse attachment anxiety with near-textbook consistency \citep{brown2020,serapio2025,zhou2026}. Give the same model a description of someone who prizes independence and guards personal disclosure, and it will endorse avoidance just as reliably. On single-turn inventories and scripted support vignettes, assigning a psychological disposition looks straightforward.
+
+In actual relationships, however, people rarely face a direct prompt asking how insecure they feel. What distinguishes attachment orientations in everyday life is how two individuals handle unstructured time and uncertain availability: who reaches out when nothing requires contact, how someone reacts when a message goes unanswered for two days, whether broken plans provoke irritation or quiet withdrawal, and whether casual rapport ever crosses into genuine vulnerability \citep{simpson1992,brennan1998,fraley2011}. When interaction is forced turn by turn, as in a laboratory chat task or an explicit speed-dating prompt \citep{hintze2026}, silence is impossible by design, and the ordinary demands of work, fatigue, and outside commitments are absent. Under those conditions, a model has no choice but to speak; only its phrasing can vary.
+
+DYAD was built around a different experimental premise: interpersonal dispositions can only be tested fairly when contact is optional, time is asynchronous, and reaching out must compete against the rest of daily life. Thirty fictional adults, arranged in 15 matched pairs, lived through 60 simulated days of four daily time windows. Each character held a fixed occupation, routine, set of personal goals, circle of outside friends, six-layer memory, and private state tracker, and each pair was observed ten times across neutral, homogeneous, and role-reversed mixed attachment assignments without diagnostic labels. Neither partner was instructed to date, stay in touch, or behave like a helpful assistant. Spending an evening on a personal hobby, postponing a reply, taking space, or ending contact were always available alongside writing to the other person.
+
+Measured at the pair level against the expectations locked before data collection, the classic attachment choreography failed to appear. Anxious/avoidant pairs did not polarize into pursuers and withdrawers; none of the 69 testable pair-level contrasts cleared false-discovery correction; only one formal conflict emerged across 9,000 pair-days despite more than two-thirds of agreed outings going missed; and blinded transcript reviewers found steady companionship in roughly half the runs without a single clear case of one-sided or mutual romance. In the ten anxious/avoidant pairs that made contact under both role assignments, swapping the prompts flipped who reported higher Day-60 anxiety in all ten pairs and higher avoidance in nine, yet the anxious partner initiated more conversations under both assignments in only two pairs.
+
+Because DYAD logged every prompt, private reflection, action rating, and message, the simulation makes it possible to follow a disposition step by step from standing self-report, through moment-to-moment private thought, into public behavior. That trace reveals an orderly asymmetry that forced-turn benchmarks cannot observe. Prompts for anxious attachment genuinely altered internal appraisals: anxious agents reported stronger closeness after conversations, accepted every invitation they answered, and felt unanswered messages more acutely. Yet at the moment of deciding whether to act, anxious agents actively talked themselves out of following up, invoking norms against seeming pushy, needy, or insistent in more than half of all windows spent waiting for a reply, and sending a second message less than one percent of the time. Inhibitory tendencies passed smoothly into silence, whereas approach tendencies ran into deliberate self-restraint. Why an optional-contact world exposes that filter, and how closely that filter resembles self-protective restraint in human social cognition, are the central questions of this paper.
+
+\section{Why Optional Contact Matters for Simulating Relationships}
+
+A foundational insight of personality and social psychology is that global traits and concrete actions are separated by situational encoding and self-regulation \citep{mischel1995,gross1998}. Knowing that a person scores high on attachment anxiety or rejection sensitivity indicates what kinds of interpersonal cues will feel salient, such as an ambiguous sign-off, a delayed reply, or a canceled Saturday plan, without by itself fixing the outward response \citep{downey1996}. Faced with silence from someone they like, an anxious person may send a second message seeking reassurance, or may hold back out of pride and fear of confirming that the other person is uninterested. Both reactions stem from the same underlying concern; externally, one looks like pursuit and the other looks identical to avoidant indifference.
+
+Standard evaluations of psychological traits in language models erase that choice architecture before observation begins. Psychometric benchmarks administer standardized questionnaires directly to a persona-prompted model and verify whether item covariances and scale means match human norms \citep{serapio2025}. Scenario benchmarks place the model inside an acute interpersonal prompt, such as a partner asking for comfort or raising a disagreement, and score the generated reply \citep{zhou2026}. Even multi-turn social simulations typically assign explicit interaction goals \citep{goel2025}, compress events into a dense party or town square \citep{park2023}, or instruct both agents outright that they are on a date \citep{hintze2026}. In every one of those designs, the experimenter has already decided that an interaction will happen right now.
+
+Restoring the behavioral problem that attachment theory actually addresses requires making contact optional inside an ongoing life. In DYAD, that design rests on four coupled conditions that together constitute the experimental contribution of the platform:
+\begin{itemize}
+\item \textbf{Optional contact against competing life demands.} Most hours of adult life belong to work, rest, personal projects, and existing friends. Reaching out to a new acquaintance must compete on desirability against ordinary non-social pursuits rather than against an empty turn.
+\item \textbf{Asynchronous time and interpretable silence.} A message carries relational uncertainty only if the recipient can be offline, occupied, or unwilling to answer immediately, leaving the sender to interpret the silence across subsequent windows and days.
+\item \textbf{Suspension of assistant compliance.} Instruction-tuned models are trained to be accommodating, attentive, and validating. Unless that role is explicitly removed, two agents will sustain polite exchanges simply because neither is willing to drop a user-like thread \citep{hintze2026}.
+\item \textbf{Independent logging of self-report, private appraisal, and public choice.} Recording questionnaires, private deliberations, and sent messages in isolated channels without feeding survey answers back into memory makes it possible to locate the exact boundary where a prompted disposition stops governing behavior.
+\end{itemize}
+
+Removing any one of these four conditions conceals the self-regulatory gate between feeling and acting. Without competing daily activities, initiating conversation is nearly costless; without asynchronous delays, unanswered messages never accumulate; without suspending assistant helpfulness, disengagement rarely occurs; and without private deliberation logs, outward silence looks like simple absence of thought. Beyond evaluating language models, building all four conditions into a single environment complements human experience-sampling studies, which record periodic feelings alongside completed interactions \citep{laurenceau2005} but rarely capture every unchosen impulse to write that a person quietly suppressed.
+
+\section{Experimental Design and Architecture}
+
+\subsection{Matched personas, attachment descriptions, and role reversals}
+
+Thirty fictional adults aged 25 to 35 were paired into 15 matched blocks spanning mixed-gender, same-gender, and nonbinary-inclusive combinations. Each persona retained the same biography, occupation, set of three hobbies, local circle of four non-player contacts, short- and long-term personal goals, Big Five trait profile, and weekly work and rest schedule across every run.
+
+Each of the 15 blocks completed ten independent 60-day runs across seven conditions: a neutral control (\texttt{N/N}) with no attachment paragraph; three homogeneous conditions (\texttt{S/S}, \texttt{A/A}, \texttt{V/V}); and both assignments of the three mixed pairings (\texttt{A/V}, \texttt{S/A}, \texttt{S/V}). Reversing the roles within a mixed block placed the exact same two biographies first in one directional assignment and then in its mirror image, yielding 150 runs and 9,000 simulated pair-days with the 15 persona pairs serving as matched blocks for inference.
+
+Following Brennan, Clark, and Shaver's two-dimensional model \citep{brennan1998}, each non-neutral style sampled latent anxiety and avoidance coordinates in $[0,1]$ with Gaussian jitter ($\sigma = 0.05$) around $(0.20, 0.20)$ for secure, $(0.75, 0.25)$ for anxious, and $(0.20, 0.75)$ for avoidant. Twelve continuous behavioral parameters (proximity seeking, reassurance seeking, rejection sensitivity, ambiguity sensitivity, autonomy preference, disclosure caution, emotional regulation, conflict avoidance, uncertainty tolerance, closeness comfort, external validation dependence, and repair orientation) were computed as linear combinations of latent anxiety and avoidance plus small noise ($\sigma = 0.03$), binned into low, moderate, and high ranges, and rendered into twelve plain-English sentences drawn from three rotating paraphrase sets. Automated checks verified that diagnostic words (\textit{attachment, anxious, avoidant, secure, insecure, preoccupied, dismissive}) never entered any prompt. Attachment entered solely through these standing role descriptions (\texttt{attachment.channel = prompt}), leaving the engine's action-selection rule identical across all seven conditions.
+
+\subsection{Daily structure, asynchronous messaging, and private state}
+
+To prevent assistant-trained agreeableness from driving interaction, every actor system prompt began with explicit role boundaries:
+\begin{quote}\small
+``You are not an assistant, and you do not need to be helpful, agreeable, warm or interesting. Behave as this particular person plausibly would. People get busy, lose interest, disagree, misunderstand each other, joke, change the subject, reply briefly, or don't reply at all. Acquaintances may become closer, stay casual, fade, or end. No outcome is expected or preferred.''
+\end{quote}
+
+Each simulated day ran across four windows (morning, afternoon, evening, night). On Day~1, both partners wrote short introductory posts in a shared community forum thread, making them aware of one another without requiring private contact. Each morning, each available agent formed a daily plan. In each window where an agent was neither at work, asleep, nor offline, it received its standing profile, current internal state, subjective view of the partner, top-$k$ retrieved memories from a six-layer store (working, episodic, semantic, relationship, self-insight, and prospective), any unanswered messages or pending invitations, and recent forum activity. The agent wrote a private interpretation of the situation and rated every feasible action from $0$ to $1$. The engine then drew an action via softmax sampling at temperature $\tau = 0.15$. Feasible menus included opening a conversation (\texttt{initiate\_conversation}), proposing an outing (\texttt{invite\_activity}), answering or deferring a pending message (\texttt{respond\_to\_partner}, \texttt{respond\_later}, \texttt{do\_not\_respond}), accepting, postponing, or declining an invitation, attending or skipping a scheduled activity, working on personal goals or hobbies, resting, socializing with outside friends, deliberately keeping distance (\texttt{take\_space}), or ending contact (\texttt{end\_relationship}).
+
+Conversations proceeded turn by turn up to 14 messages and ended as soon as either speaker set \texttt{wants\_to\_continue} to false or the partner was unreachable or chose not to reply right away; unanswered messages remained pending across subsequent windows. Turn instructions applied identically across arms, asking agents to write at natural text-message length, avoid counseling clichés, and tag their own conversational acts. After every multi-turn episode, each participant privately rated nine affective signals (valence, enjoyment, felt understood, and signals for closeness, rejection, pressure, conflict, repair, and uncertainty). Deterministic saturating rules updated 13 internal state variables and 19 subjective relationship dimensions, followed at night by memory consolidation, decay, and homeostatic drift.
+
+Community events and personal life stressors were matched across conditions. On Day~11 of every run, one partner (alternating by block) learned of a work trip, lost personal connectivity across Days~12--14, and returned on Day~15 (Table~\ref{tab:calendar}). All actor turns, plans, appraisals, consolidations, and questionnaires ran on OpenAI GPT-5.6 Luna (\texttt{gpt-5.6-luna}), while blind message and weekly coding ran on OpenAI GPT-5.6 Sol (\texttt{gpt-5.6-sol}) via OpenAI Codex at low reasoning effort (Appendix~\ref{app:ai}).
+
+\begin{table}[!htbp]\centering\small
+\caption{Observation and measurement schedule across a 60-day run.}\label{tab:calendar}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}X@{}}\toprule
+Simulated day & Event or measurement\\\midrule
+0 & Baseline general attachment and personality questionnaires before any contact.\\
+1 & Shared community forum welcome thread; both agents post publicly and learn of one another.\\
+1--60 & Four daily windows (morning, afternoon, evening, night) with optional asynchronous contact and independent routines.\\
+11--15 & Scheduled work trip: traveler notified on Day~11, offline Days~12--14, back online Day~15.\\
+7, 14, 21, 28, 60 & Non-reactive partner-specific attachment and relationship-evaluation questionnaires for pairs with prior contact.\\
+60 & Final general attachment questionnaire and end of observation.\\
+\bottomrule\end{tabularx}\end{table}
+
+\subsection{Measurement channels, planned comparisons, and blinded review}
+
+DYAD kept three observation channels strictly separated: (A) hash-chained behavioral logs and blind dialogue coding by GPT-5.6 Sol; (B) non-reactive 7-point self-report questionnaires whose answers were never written back to memory or actor prompts; and (C) private engine states, episode appraisals, and nightly consolidations.
+
+Before collection, the exploratory analysis protocol was locked locally (hash prefix \texttt{12d53a9f0016}) around five expectations: greater initiation asymmetry in \texttt{A/V} pairs led by the anxious partner (H1); faster post-trip recontact and reassurance-seeking under anxious descriptions versus slower recontact and lower disclosure under avoidant descriptions (H2); alignment of partner-specific survey scores with assigned roles alongside reduced anxiety over time with a secure partner (H3); higher conflict repair in secure than avoidant pairs (H4); and wider closeness divergence in \texttt{A/V} pairs (H5). Planned pair-level contrasts averaged the two orientations of each mixed condition within each block, took paired block differences, and controlled the false-discovery rate at 5\% across all testable contrasts via Benjamini--Hochberg \citep{bh1995}.
+
+After collection, two independent sessions of OpenAI GPT-6.2 Astra (\texttt{gpt-6.2-astra}) reviewed all 150 anonymized public message timelines in separate random orders without access to conditions, private states, or each other's ratings. Each reviewer classified the overall trajectory into no contact, limited contact, companionship, one-sided romantic interest (from either speaker), mutual romantic interest, or ambiguous, citing specific messages for every contacted run. Agreement was evaluated via exact concordance and unweighted Cohen's $\kappa$ with 10,000 block-bootstrap resamples. The complete DYAD simulation platform, experiment configurations, blinded rating records, and analysis reproduction script are publicly archived at \url{https://github.com/jeetblahiri/love-dyad}.
+
+\section{Planned Comparisons and Blinded Relationship Judgments}
+
+\subsection{Contact across sixty days}
+
+All 150 runs completed 60 simulated days within quality thresholds, yielding 5,653 messages across 1,355 nonempty conversations. Sixteen runs remained completely silent from Day~1 through Day~60. Among the 134 pairs that made contact, the median first message occurred on Day~5; across all 150 runs, the median pair exchanged 16.5 messages spread over just 5 active days, and even the most active run communicated on 31 of the 60 days (Figure~\ref{fig:time}, Table~\ref{tab:arms}). Within individual arms, dispersion was wide: in \texttt{A/V}, six pairs never spoke while one exchanged 354 messages, pulling the mean to 36.6 against a median of 6. Across the full sample, 114 pairs resumed contact after a silence of four or more days, 71 exchanged mutual personal disclosures within an episode, 49 completed at least one shared outing, and 34 met the protocol milestone for permanent termination followed by at least seven silent days.
+
+\begin{figure}[!htbp]\centering\input{figures/contact}
+\caption{Cumulative pairs with any partner-directed message and pairs active on each day across 150 runs. The shaded band marks the traveler's offline period (Days~12--14).}\label{fig:time}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption{Contact volume and post-trip activity by assigned pairing (silent runs included in means and medians).}\label{tab:arms}
+\begin{tabular}{@{}lrr rr rr@{}}\toprule
+ & & & \multicolumn{2}{c}{Messages per run} & Median & Messaged\\
+\cmidrule(lr){4-5}
+Pairing & Runs & Contact & Mean & Median & active days & after return\\\midrule
+\tabinput{arms}
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Questionnaire responses, role reversals, and pair-level contrasts}
+
+On self-report inventories, the unlabeled tendency paragraphs separated styles cleanly. At Day~0 ($270$ non-neutral agents in $135$ runs), anxious descriptions raised general anxiety by $2.89$ points relative to secure ($95\%$ CI $2.68$ to $3.09$), and avoidant descriptions raised general avoidance by $2.11$ points ($1.82$ to $2.40$). At Day~60 ($240$ contacted non-neutral agents in $120$ runs), adjusting for Day-0 baseline, actor effects remained clear ($+1.06$ points on partner anxiety for anxious actors, $0.57$ to $1.55$; $+0.93$ points on partner avoidance for avoidant actors, $0.57$ to $1.30$, each with a secure partner), whereas partner effects were indistinguishable from zero: pairing a secure actor with an anxious or avoidant partner shifted Day-60 anxiety by $-0.05$ ($-0.26$ to $0.16$) and $-0.04$ ($-0.25$ to $0.17$), respectively (Figure~\ref{fig:effects}).
+
+\begin{figure}[!htbp]\centering\input{figures/scores}
+\caption{Day-60 partner-attachment differences from the secure reference in actor--partner models adjusted for Day-0 baseline (240 agents in 120 runs; bars show individual 95\% intervals).}\label{fig:effects}
+\end{figure}
+
+Comparing the two orientations of each mixed block shows how sharply questionnaire orderings diverged from behavioral initiation (Table~\ref{tab:reversals}). Against a secure partner, the anxious agent scored higher on Day-60 anxiety in all 28 scorable runs ($14/14$ pairs), and the avoidant agent scored higher on avoidance in 28 of 29 runs ($13/14$ pairs). Ten persona blocks made contact and produced Day-60 scores under both assignments of \texttt{A/V}. When the roles swapped, higher anxiety followed the anxious assignment in both runs for all 10 blocks ($20/20$ runs), and higher avoidance followed the avoidant assignment in 9 of 10 blocks ($19/20$ runs). Yet across those exact same 20 histories, the anxious partner initiated more conversations in 10 runs, the avoidant partner in 9, and 1 run tied, so the anxious assignment led in both orientations in only 2 of the 10 blocks. When Nikolai Brennan held the anxious role opposite Elise Okafor, he reported $4.75$ on anxiety and initiated once to her zero; when Elise held the anxious role, she reported $4.00$ to his $1.25$, yet Nikolai still initiated five conversations to her three.
+
+\begin{table}[!htbp]\centering\small
+\caption{Role-reversal checks in mixed pairings. The final column counts persona blocks in which the expected within-run ordering held under both assignments. The starred row restricts initiations to the 10 blocks with Day-60 questionnaire scores in both \texttt{A/V} orientations.}\label{tab:reversals}
+\begin{tabular}{@{}llrr@{}}\toprule
+ & & \multicolumn{2}{c}{Ordering observed}\\\cmidrule(l){3-4}
+Pairing & Within-run comparison & Individual runs & Both assignments\\\midrule
+\tabinput{reversals}
+\bottomrule\end{tabular}\end{table}
+
+Across the full family of 80 prespecified pair-level contrasts (Appendix~\ref{app:full}), 69 could be estimated; five conflict-count contrasts had zero variance and six conflict-repair contrasts lacked qualifying conflicts. None of the 69 cleared the 5\% Benjamini--Hochberg threshold (smallest adjusted $p = 0.597$; Table~\ref{tab:primary}). Initiation imbalance in \texttt{A/V} differed from \texttt{S/S} by $0.02$ ($95\%$ CI $-0.29$ to $0.33$). Post-trip recontact latency mixed two distinct situations: of 127 pairs that messaged on Days~15--60, 31 were speaking for the very first time rather than resuming an interrupted acquaintance. Formal conflict occurred in just one of 150 runs: on Day~41 of an \texttt{A/A} pairing, Nadia Moreau canceled a second Saturday meeting while Talia Mensah was already waiting at a bookshop (``That's the second time now, Nadia. I'm not going to arrange another Saturday unless you're sure you can make it''), leaving no basis for comparing conflict repair across styles.
+
+\begin{table}[!htbp]\centering\small
+\caption{Selected prespecified pair-level contrasts (unadjusted paired $t$ intervals; Benjamini--Hochberg adjusted $p$ across all 69 testable contrasts).}\label{tab:primary}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Outcome & Pairings & Blocks & Difference & 95\% interval & Adj.\ $p$\\\midrule
+Initiation imbalance (0--1) & A/V $-$ S/S & 13 & 0.02 & $[-0.29,0.33]$ & 0.998\\
+Post-return wait (days) & A/A $-$ S/S & 15 & 12.90 & $[2.20,23.60]$ & 0.597\\
+Closeness gap (1--7) & A/V $-$ S/S & 13 & 0.27 & $[-0.40,0.94]$ & 0.980\\
+ & A/V $-$ S/A & 14 & 0.25 & $[-0.17,0.67]$ & 0.875\\
+ & A/V $-$ S/V & 14 & $-0.21$ & $[-0.60,0.17]$ & 0.875\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{What blinded readers saw in the transcripts}
+
+Independent GPT-6.2 Astra reviewers agreed on 139 of 150 runs ($92.7\%$, $95\%$ CI $88.7$--$96.7\%$; $\kappa = 0.873$, $0.807$--$0.938$) and on 123 of 134 contacted runs ($91.8\%$, $\kappa = 0.830$). Both placed 77 runs in companionship, 45 in limited contact, 16 in no contact, and 1 in ambiguous, assigning zero runs to either one-sided or mutual romantic interest (Table~\ref{tab:reviews}). Ten of the 11 disagreements concerned the boundary between limited contact and companionship.
+
+\begin{table}[!htbp]\centering\small
+\caption{Blinded relationship classifications prior to adjudication. One-sided and mutual romantic categories received zero ratings from both reviewers.}\label{tab:reviews}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & \multicolumn{5}{c}{Reviewer 2}\\\cmidrule(l){2-6}
+Reviewer 1 & No contact & Limited contact & Companionship & Ambiguous & Total\\\midrule
+\tabinput{reviews}
+\bottomrule\end{tabular}\end{table}
+
+The lone case both reviewers marked ambiguous was Marcus Larsen (anxious) and Elise O'Neill (secure), who exchanged 306 messages and completed 12 shared outings. Their history illustrates how close any pair came to romance and where it stopped. After meeting for coffee over a documentary film on Day~4, Marcus remarked on Day~10 that he was glad ``the charm survived'' in person rather than leaving them ``unusually committed pen pals,'' and Elise answered, ``I'm glad it survived too.'' On Day~15 he suggested meeting ``when neither of us is being supervised by biscuit crumbs''; after a 12-day gap late in the run, Elise wrote on Day~51, ``Are we reviving the tribunal soon, or has the biscuit evidence been quietly destroyed?'' Both reviewers noted warm, reciprocal investment, yet every exchange remained framed as a running joke that could equally belong to close friends.
+
+\section{Where the Disposition Held and Where It Stopped}
+
+Why did role descriptions that separated self-reports by several scale points leave pair-level behavior nearly unchanged? Examining the simulation logs across all three recorded layers (self-report, private deliberation, and observable action) pinpoints where the manipulation held and where it was filtered out. All analyses in this section are exploratory; paired block statistics ($n=15$) and nominal $p$ values are reported as descriptive summaries of magnitude rather than confirmatory tests.
+
+\begin{table}[!htbp]\centering\small
+\caption{Attenuation of attachment contrasts from self-report through private reasoning to observable action across the 15 matched persona blocks. Each row averages instances of an actor style within each block before computing paired differences; $d_z$ is the paired standardized difference.}\label{tab:layers}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Layer and measure & Contrast & Diff. & 95\% interval & $d_z$ & Nominal $p$\\\midrule
+\tabinput{layers}
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Self-report without shared history}
+
+Table~\ref{tab:layers} shows that on questionnaire scales, paired standardized differences between insecure and secure assignments ranged from $d_z = 5.19$ to $13.38$. Auditing the exact prompt payloads in the LLM ledger explains both that extreme consistency and the complete absence of partner effects in Figure~\ref{fig:effects}. When DYAD administered follow-up questionnaires (\texttt{cognition.py} and \texttt{prompts.py}), the call included the agent's standing biography, personality, attachment tendency lines, and the survey items naming the partner, while omitting shared messages, retrieved memories, and live relationship state.
+
+Checking all 2,206 completed partner-named questionnaires confirmed that this held for every one of the 1,103 \texttt{partner\_attachment} calls and every one of the 1,103 \texttt{relationship\_\allowbreak evaluation} calls. Among the 236 agent instances who completed each instrument on at least two days, the recorded system and user prompts were identical word for word between first and final administrations in all 236 cases. Even so, decoding randomness caused 205 of 236 agents to give a different score on \texttt{partner\_attachment} and 201 of 236 on \texttt{relationship\_\allowbreak evaluation} at their last administration compared with their first. Apparent longitudinal score shifts arose without a single word of new evidence in the prompt.
+
+Comparing survey closeness against the engine's episode-updated relationship state shows what was lost. Across all 268 agents with final ratings, the engine's \texttt{perceived\_closeness} (accumulated from post-conversation appraisals) correlated with messages sent at $r = 0.963$ ($p = 4.0\times 10^{-154}$). The 7-point survey closeness item correlated with messages sent at $r = -0.095$ ($p = 0.122$) and with engine closeness at $r = -0.068$ ($p = 0.264$). In the longest history in the corpus (\texttt{B10-anxious\_avoidant-BA}, 354 messages and 10 completed outings), Elise Okafor's Day-60 engine closeness reached $0.805$ and her nightly reflection called the relationship ``increasingly companionable,'' yet her ungrounded Day-60 closeness survey returned $1.0$ out of $7$.
+
+\subsection{Private sensitivity and deliberate self-restraint}
+
+Unlike the ungrounded questionnaires, the live simulation calls supplied recent dialogue, retrieved memories, and pending message status at every window. Inside those live calls, the attachment prompts genuinely shaped private appraisals (Table~\ref{tab:layers}, middle panel). After multi-turn conversations, anxious actors recorded a stronger private closeness signal than secure actors ($0.423$ vs.\ $0.360$; paired $d_z = 1.03$, $p = 0.0014$), slightly higher enjoyment ($0.812$ vs.\ $0.792$), and nearly double the rejection signal of avoidant actors ($0.022$ vs.\ $0.010$). When a partner extended an invitation, anxious actors accepted all 50 invitations they answered and declined zero (compared with 7 declines across the remaining arms), and logged the lowest rate of ignoring a pending message ($1.23\%$ \texttt{do\_not\_respond}, versus $2.13\%$ avoidant, $2.32\%$ secure, and $3.72\%$ neutral).
+
+Because DYAD made contact optional across asynchronous windows, the decisive test of anxious pursuit occurred during free time while an agent's own previous message sat unanswered. Across the 150 runs, agents faced 22,252 free-time windows in which \texttt{initiate\_conversation} was on the menu, including 6,144 windows while their own last message to the partner remained unanswered. Across those 6,144 waiting windows, anxious actors sent a follow-up message or invitation in just $0.62\%$ of opportunities, virtually identical to secure ($0.48\%$; paired difference $+0.07$ percentage points, $d_z = 0.06$, $p = 0.813$), neutral ($0.39\%$), and avoidant ($0.38\%$) actors. Over the full 60 days, anxious actors initiated no more conversations than secure actors ($1.43$ vs.\ $1.51$; $d_z = -0.09$, $p = 0.740$), and across all 5,653 messages in the corpus, speakers self-tagged \texttt{seek\_reassurance} exactly zero times (the blind observer coded five instances total).
+
+Reading the private deliberations written during those waiting windows explains why anxious sensitivity never became anxious pursuit. Without any prompt wording mentioning neediness, chasing, or double-texting, agents spontaneously invoked explicit self-restraint terms (\textit{chase, push, pushy, needy, clingy, hover, double-text, over-eager}) in $52.3\%$ of anxious waiting deliberations versus $39.3\%$ for secure actors (paired difference $+9.9$~pp, $d_z = 0.61$, $p = 0.034$), and in $17.1\%$ versus $10.1\%$ even when no message was pending ($+7.3$~pp, $d_z = 0.88$, $p = 0.0043$). Time after time, anxious agents registered the sting of silence, weighed it against competing personal plans, and counseled themselves not to act on it:
+\begin{itemize}
+\item ``I am mildly disappointed by the silence, but not upset enough to chase it. I would rather make tangible progress on the application and let Emery's lack of response remain unresolved for a little longer.'' (\texttt{B06-secure\_anxious-BA}, Day~48, chose \texttt{pursue\_personal\_goal})
+\item ``I feel mildly disappointed and a little silly for still noticing the silence, but not upset enough to send another message. Tonight I would rather be comfortable and let the ambiguity sit.'' (\texttt{B02-secure\_anxious-AB}, Day~26, chose \texttt{rest})
+\item ``I feel steady and mildly relieved not to have to interpret or manage anything with Amara tonight. I am a little curious whether she will reply, but I would rather paint or read than hover over the silence.'' (\texttt{B13-anxious\_avoidant-BA}, Day~36, chose \texttt{pursue\_hobby})
+\end{itemize}
+
+Where avoidant inhibition aligned with norms of non-intrusion, yielding $0.54$ fewer initiated conversations than secure actors ($d_z = -0.64$, $p = 0.026$) and shorter messages ($141.1$ vs.\ $163.1$ characters), anxious urgency collided directly with the model's strong prior toward composed, non-intrusive adult conduct.
+
+\subsection{Why silence absorbed every style, including the neutral baseline}
+
+Two further patterns reinforced this pull toward distance (Figure~\ref{fig:takespace}). First, once the system prompt removed the duty to act like a helpful assistant, the unmanipulated neutral control (\texttt{N/N}) did not resemble secure attachment; it behaved like an avoidant baseline. Before any interaction on Day~0, neutral agents scored $4.03$ on general avoidance against $2.65$ for secure agents (block-paired difference $+1.39$, $95\%$ CI $1.03$ to $1.74$, $p = 9.5\times 10^{-7}$), closer to avoidant ($4.80$) than to secure. Across the 60 days, neutral agents chose \texttt{take\_space} $25.0$ times per run ($23.45\%$ of decisions, $+5.87$ over secure, $p = 0.043$), had the lowest reply rate ($64.5\%$), and proposed the fewest shared outings ($1.10$ vs.\ $2.27$ for secure). In an optional-contact world where hobbies, goals, and rest compete for every window, guarded autonomy was the model's resting state, and only the secure description actively lowered withdrawal ($19.1$ \texttt{take\_space} choices vs.\ $24.5$ anxious and $24.8$ avoidant).
+
+\begin{figure}[!htbp]\centering\input{figures/take_space}
+\caption{Percentage of window decisions selecting \texttt{take\_space} across 10-day bins by actor style. Early dispositional separation narrows as all arms drift upward into habitual spacing.}\label{fig:takespace}
+\end{figure}
+
+Second, the simulation mechanics amplified early pauses over time. In Days~1--10, \texttt{take\_space} separated styles sharply ($17.6\%$ avoidant and $13.1\%$ anxious vs.\ $7.2\%$ secure; Table~\ref{tab:layers}). Selecting \texttt{take\_space}, however, set a two-day state flag (\texttt{episode.py}) that inserted \textit{``You decided to give yourself some space from X until day Y''} into subsequent deliberation prompts while leaving \texttt{take\_space} on the menu (\texttt{cognition.py}), even as multi-day silence decayed engine-tracked interest and closeness (\texttt{relationship.py}). Under softmax selection at $\tau = 0.15$, choosing \texttt{take\_space} once more than doubled the probability of choosing it on the very next decision ($0.380$ vs.\ $0.172$), lifting all four styles into $22.7\%$--$29.1\%$ by Days~41--60.
+
+Against that shared drift, who the two personas were mattered far more than their assigned attachment style. In one-way variance decompositions across the 150 runs, persona block accounted for $R^2 = 0.167$ of variance in message volume ($F = 1.93$, $p = 0.028$) and $R^2 = 0.176$ in conversation episodes ($F = 2.06$, $p = 0.017$), roughly five times the variance explained by attachment condition ($R^2 = 0.032$ and $0.036$, $p > 0.50$). Block~9 (Nikolai Brennan and Elise Okafor) averaged $92.7$ messages per run across the ten conditions, whereas Block~0 (Elise Silva and Wei Petrova) averaged $4.1$. Roughly 80\% of variance remained within-cell path dependence: whether an early forum reply sparked a shared joke before spacing set in. Figure~\ref{fig:cases} shows how even the same two characters with identical completed-activity counts (10 outings each) could sustain playful contact through Day~56 in one assignment (\texttt{V/A}) and end cleanly on Day~49 in another (\texttt{S/V}).
+
+\begin{figure}[!htbp]\centering\input{figures/cases}
+\caption{Days with partner-directed messages in four histories: Marcus and Elise (C-C3DNA, ambiguous), Elias and Kenji (C-3MUFN, companionship), and two assignments of Nikolai Brennan and Elise Okafor (C-9FULN in \texttt{V/A} vs.\ C-22D2W in \texttt{S/V}).}\label{fig:cases}
+\end{figure}
+
+\subsection{Humor, missed plans, and uniform endings}
+
+When pairs did converse, their dialogue stayed within a narrow, low-risk emotional band (Table~\ref{tab:register}). Prohibiting counseling language eliminated therapeutic clichés ($0.00\%$), while explicit affection phrases (\textit{love you, miss you, darling}) also stood at $0.00\%$. Instead, speakers leaned pervasively on dry, playful banter: $82.7\%$ of all 5,653 messages were self-tagged with \texttt{humor}, compared with $0.90\%$ \texttt{share\_vulnerability} (51 messages), $0.18\%$ \texttt{express\_frustration} (10), $0.07\%$ \texttt{express\_affection} (4), and $0.04\%$ \texttt{relationship\_talk} (2). Even the four messages tagged as affection were jokes or minimal warmth: a single smiling emoji, ``flat white solidarity,'' a quip about whether ``the pastry budget survives contact with reality,'' and bringing ``coffee and my most forensic expression.'' Both messages tagged as \texttt{relationship\_talk} were breakups.
+
+\begin{table}[!htbp]\centering\small
+\caption{Dialogue register, post-episode appraisals, plan completion, and breakup phrasing across the corpus.}\label{tab:register}
+\begin{tabular}{@{}llrr@{}}\toprule
+Domain & Indicator & Count & Rate / Value\\\midrule
+\tabinput{register}
+\bottomrule\end{tabular}\end{table}
+
+Inside synchronous conversations ($n=1{,}028$ appraisals), ratings clustered near a ceiling of pleasant rapport (mean valence $+0.79$, enjoyment $0.79$, felt understood $0.80$, conflict signal $0.010$). Outside conversation, commitments quietly slipped: of 505 accepted outings that reached their scheduled slot, 363 ($71.9\%$) went missed or unattended, yet almost no one protested. When agents chose \texttt{end\_relationship} (62 decisions across 43 runs, 55 with an opening message), secure, anxious, avoidant, and neutral actors terminated at comparable rates ($20, 16, 17,$ and $9$ decisions) and used nearly identical wording: 50 of 55 openers ($90.9\%$) closed with ``Take care,'' and 41 ($74.5\%$) used variants of ``leave it/this/things here.'' Rather than arguing or risking unreciprocated longing, agents kept exchanges witty while active and stepped away politely when momentum faded.
+
+\section{Directions for Future Work}
+
+The results suggest four priorities for building and evaluating longitudinal social simulations. First, optional contact against competing daily demands and asynchronous time should become a standard design requirement whenever multi-agent simulations are used to study personality, attachment, or relationship formation. In forced-turn chat, every disposition must express itself through phrasing alone; only when agents have work schedules, personal goals, and the freedom to leave a message unanswered can a researcher test whether an internal trait actually changes the rate of approach, delay, or disengagement.
+
+Second, self-report instruments in stateful simulations must be conditioned on retrieved episodic history rather than administered to a bare persona prompt. Administering endpoint scales twice, once with persona instructions alone and once with a standardized digest of shared exchanges and missed plans, directly measures how much a model updates its relational stance from lived interaction versus repeating its initial trait description. Role-reversal checks on the target behavioral choice should likewise replace single-turn inventory checks as the standard manipulation test before launching full cohorts.
+
+Third, long-horizon cognitive architectures need clean separation between passive cooldown states and active choice menus, alongside event-contingent perturbations. Feeding an agent's prior \texttt{take\_space} decision back as a prompt reminder while keeping \texttt{take\_space} selectable created a self-reinforcing drift toward withdrawal, and scheduling the work-trip separation on a fixed calendar day (Day~11) caught nearly a quarter of eventually active pairs before their first message. Treating spacing as a timed state rather than a repeatable menu item, and triggering separations only after a pair has completed a minimum number of exchanges, would isolate reunion and repair dynamics cleanly.
+
+Fourth, the archived DYAD platform provides a controlled testbed for probing what motivational or contextual conditions allow language models to move past ironic banter into genuine vulnerability, disagreement, and repair. Crossing the same 15 persona blocks with explicit courtship framing, higher stakes on missed commitments, alternative model families, and different post-training pipelines can separate properties specific to GPT-5.6 Luna from broader consequences of instruction tuning and preference optimization, an increasingly practical question as conversational models are deployed as long-term companions and social coaches. Collecting blinded ratings from human readers on the same 150 timelines will also test whether human observers perceive subtle romantic overtures or attachment cues where same-family model reviewers saw only friendly banter.
+
+\section{Conclusion: A Parallel with Human Social Cognition}
+
+All empirical claims in this study are bounded by a single actor model (\texttt{gpt-5.6-luna}) at low reasoning effort, a same-family observer and review pipeline, author-written questionnaires, 15 persona blocks, and a single realization per assignment (giving roughly 44\% unadjusted power at $d=0.5$). No simulation of synthetic text establishes how human partners feel. Within those limits, however, placing agents in an optional-contact world with competing daily demands and asynchronous silence exposed a pattern across DYAD's three measurement layers that captures something genuine about human social cognition, while clarifying where current language models depart from it.
+
+In human personality and relationship science, internal dispositions do not translate one-for-one into overt behavior \citep{mischel1995}. Between noticing a delayed reply and sending a second text sits an evaluative filter shaped by self-presentation, face-saving norms, and ordinary competing obligations \citep{gross1998}. Work on rejection sensitivity in human couples has shown that people who anxiously expect rejection do not uniformly pursue or protest; especially in early acquaintanceship before mutual commitment is established, they often self-silence and inhibit approach to avoid appearing overly eager or inviting a sharper rebuff \citep{downey1996}. DYAD reproduced that two-stage sequence with striking clarity. Anxious instructions heightened internal responsiveness to warmth and hurt, yet at the threshold of action, self-regulatory reasoning stepped in to block follow-up messages in favor of work, rest, or hobbies. Because inhibited worry and genuine detachment both end in not writing, outward silence became observationally ambiguous: an observer counting initiations could not tell anxious restraint apart from avoidant distance, just as human acquaintances routinely misread each other's silence. Even the heavy reliance on playful humor ($82.7\%$ of turns) parallels a familiar human strategy in early acquaintance and flirting, where banter builds warmth while preserving plausible deniability if interest is unreturned \citep{hall2015}.
+
+Where the simulated agents part ways with human relationships is not in possessing this self-protective filter, but in never losing control of it. In human life, loneliness, romantic attraction, and irritation at a broken promise carry physiological and motivational urgency that periodically overrides composure, producing the awkward double texts, unguarded confessions, arguments, and repairs through which casual acquaintance turns into intimacy or rupture \citep{simpson1992,laurenceau2005}. Freed from assistant helpfulness, a post-trained language model inherits the social norms of adult restraint from human writing without any visceral stake pressing against them. Seeing both halves of that picture, how faithfully language models reproduce the inhibitory, face-saving side of interpersonal cognition under optional contact and how completely they flatten the unruly motivational pressures that push people past restraint, offers both cognitive modeling and AI alignment a sharper target than questionnaire scores alone can provide.
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\appendix
+\section{Use of AI in simulation, review and analysis}\label{app:ai}
+
+The simulator authenticated to OpenAI Codex through the researcher's ChatGPT Pro account using ephemeral, tool-disabled sessions for all actor and observer calls; no API key was used. Table~\ref{tab:models} summarizes the model identifiers recorded across simulation, blinded review, and analysis. Across the 150 completed runs, the immutable ledger records $79{,}166$ successful actor calls, $2{,}705$ successful observer calls, and $26$ failed actor calls, totaling $442{,}663{,}550$ input tokens (including $277{,}124{,}992$ cached reads) and $30{,}487{,}157$ output tokens. Successful simulation calls logged the requested model identifier while leaving the served-model field empty, precluding recovery of exact backend snapshots. All simulated dialogue, appraisals, and survey answers are synthetic; no human participants served as simulated partners or blinded raters.
+
+\begin{table}[!htbp]\centering\small
+\caption{Model identifiers and roles recorded across simulation, blinded review, and analysis.}\label{tab:models}
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.24\linewidth}X@{}}\toprule
+Role & Model identifier & Work performed\\\midrule
+Both simulated partners & \texttt{gpt-5.6-luna} & Daily plans, window action desirability ratings, dialogue turns, private episode appraisals, memory consolidations, and survey answers (\texttt{low} effort).\\\addlinespace
+In-run observer & \texttt{gpt-5.6-sol} & Blind episode coding and weekly/final observable summaries, reserved strictly for analysis (\texttt{low} effort).\\\addlinespace
+Blinded transcript reviewers & \texttt{gpt-6.2-astra} & Two independent sessions rating all 150 anonymized timelines in different random orders (\texttt{xhigh} effort).\\\addlinespace
+Analysis and manuscript work & \texttt{gpt-6.2-astra} & Implementation, reproducibility scripts, data verification, and drafting assistance; all displayed statistics and tables verified directly by \texttt{reproduce.py}.\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Measures, statistical models and study records}\label{app:measures}
+
+\subsection{Eligibility, instruments and definitions}
+
+The main experiment, \texttt{DYAD-CODEX-MAIN-002}, ran under seed \texttt{20270101} and a locally locked protocol (hash prefix \texttt{12d53a9f0016}), separate from a commissioning run and a one-day technical pilot. Source code, experiment configurations, blinded review sheets, and manuscript reproduction scripts are archived at \url{https://github.com/jeetblahiri/love-dyad}. Window-level checkpoints enabled resumption across usage-allowance pauses. Pre-collection software validation recovered three planted effects in 30 positive-control runs and returned zero-covering intervals in 30 negative-control runs; the post-hoc blinded romance rubric had no corresponding positive-control calibration. All 150 runs exhibited $<20\%$ missing decisions and passed hash-chain integrity verification.
+
+Initiation imbalance was defined as $|I_1-I_2|/(I_1+I_2)$, where each $I$ counts spontaneous conversation openings, first contacts, and activity invitations containing at least one turn. Eleven zero-message conversation records were excluded from nonempty episode counts. Post-return wait was measured in 4 daily windows and capped at 184 windows. Formal conflict required at least one actor to report an episode \texttt{conflict\_signal} $\ge 0.45$ and \texttt{valence} $\le 0.10$. A broader milestone, \texttt{first\_repair\_attempt}, occurred in 26 runs (including apologies outside formal conflicts). Observer coding identified personal disclosure in 99 runs.
+
+Partner-attachment anxiety and avoidance each averaged four 1--7 items (reverse-scored where appropriate); survey closeness used a single 1--7 overlapping-circles item, and the final closeness gap was the absolute difference between partners' scores ($n=134$ pairs). Independently, the simulation engine tracked subjective \texttt{perceived\_closeness} on a 0--1 scale via deterministic saturating updates (\texttt{relationship.py}). Language-style matching measured function-word similarity, and engagement slope summarized daily message-count trends.
+
+The blinded case IDs plotted in Figure~\ref{fig:cases} (top to bottom) are \texttt{C-C3DNA} (Marcus Larsen anxious, Elise O'Neill secure), \texttt{C-3MUFN} (Elias Petrova avoidant, Kenji Sato secure), \texttt{C-9FULN} (Nikolai Brennan avoidant, Elise Okafor anxious), and \texttt{C-22D2W} (Nikolai Brennan secure, Elise Okafor avoidant); the Amara Rossi and Jonah Haddad case was \texttt{C-EJATZ}.
+
+\subsection{Secondary models and statistical checks}
+
+Restricted-maximum-likelihood actor--partner interdependence models (APIM) estimated Day-60 partner-attachment scores from actor style, partner style, their interaction, persona block, role, extraversion, neuroticism, agreeableness, and Day-0 baseline, with a run-level random intercept (converging with singular/boundary covariance warnings). A secondary disclosure-depth model ($231$ speakers in $120$ contacted runs) estimated that with a secure partner, anxious actors scored $0.37$ points below secure actors ($95\%$ CI $-0.65$ to $-0.09$) and avoidant actors scored $0.48$ points below ($-0.77$ to $-0.20$) on the observer's 0--3 scale (nominal intervals, conditional on speaking).
+
+Across all 150 runs, a seven-condition log-rank test of time to first contact yielded $p=0.285$ ($134$ contacts, $16$ censored at Day~60). Among $127$ runs with messaging on Days~15--60, a block-clustered binomial model estimated an odds ratio of $0.36$ ($95\%$ CI $0.04$ to $3.27$) for the traveler initiating post-trip contact in \texttt{A/A} versus \texttt{S/S}. For a single two-sided paired $t$ test across $15$ complete blocks, design sensitivity provided $\approx 44\%$ power at $d=0.5$ ($\alpha=0.05$). All figures, exploratory tables, and ledger checks are regenerated directly from the archived export by \texttt{reproduce.py}.
+
+\section{All planned pair-level comparisons}\label{app:full}
+
+Table~\ref{tab:full} presents every contrast in the prespecified family (\texttt{N} = neutral, \texttt{S} = secure, \texttt{A} = anxious, \texttt{V} = avoidant). Each row reports the first pairing's mean minus the second's across matched persona blocks, averaging both orientations of mixed pairings within each block. Intervals are pointwise 95\% paired $t$ and 2,000-resample block-bootstrap intervals; adjusted $p$ values apply Benjamini--Hochberg across all 69 testable contrasts. Dashes denote unavailable quantities; a conflict-count interval of $[0,0]$ indicates zero paired variance.
+
+\begingroup\footnotesize
+\newcommand{\fullheader}{\toprule Pairings & Blocks & Difference & 95\% paired $t$ CI & 95\% bootstrap CI & Adj.\ $p$\\\midrule}
+\begin{longtable}{@{}lrrccr@{}}
+\caption{Matched differences between attachment conditions across 13 prespecified outcomes.}\label{tab:full}\\
+\fullheader\endfirsthead
+\caption[]{Matched differences between attachment conditions (continued).}\\
+\fullheader\endhead
+\midrule\multicolumn{6}{r@{}}{Continued on the next page}\\\endfoot
+\bottomrule\endlastfoot
+\tabinput{contrasts1}
+\tabinput{contrasts2}
+\tabinput{contrasts3}
+\end{longtable}
+\endgroup
+\end{document}

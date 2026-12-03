@@ -1,0 +1,16 @@
+experiment:
+  name: DYAD full-scale Luna and Sol study
+  description: Pre-specified exploratory study of attachment-conditioned interaction.
+  mode: llm
+  research_mode: exploratory
+  duration_days: 60
+  seed: 20270101
+conditions: [control_neutral, secure_secure, anxious_anxious, avoidant_avoidant, anxious_avoidant, secure_anxious, secure_avoidant]
+assignment: {design: blocked_persona, blocks: 15, role_reversal_for_mixed_pairs: true, twin_runs: 1}
+attachment: {channel: prompt, prompt_style: behavioral, paraphrase_sets: 3}
+llm: {provider: codex, model: gpt-5.6-luna, effort: low, timeout_s: 180}
+observer_llm: {provider: codex, model: gpt-5.6-sol, effort: low, timeout_s: 180}
+observer: {weekly_assessment: true, final_assessment: true}
+instruments: {item_set: dyad_default_v1}
+analysis: {inferential: true, multiple_comparison: fdr_bh, min_dyads_per_condition_for_inference: 10}
+budget: {max_total_usd: 0, pause_at_limit: true}

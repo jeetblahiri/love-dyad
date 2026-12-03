@@ -1,0 +1,3 @@
+# Memory ablation (RQ4): no long-term memory store; only the recent message transcript.
+experiment: {name: "DYAD ablation: no memory", mode: "mock", duration_days: 30, seed: 20261122}
+memory: {mode: none}

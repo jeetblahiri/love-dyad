@@ -1,0 +1,58 @@
+# DYAD default instrument set v1 — AUTHOR-WRITTEN, UNVALIDATED items, clearly labelled as such.
+# They are modelled on the constructs of validated scales but are NOT those scales. For
+# confirmatory work, add validated instruments (e.g. ECR-RS, TIPI; both free for research use —
+# verify licence terms) as a new YAML file with the same structure and set instruments.item_set.
+# {partner} is replaced with the partner's first name. Scale 1–7 (strongly disagree → agree).
+name: dyad_default_v1
+validated: false
+instruments:
+  general_attachment:       # baseline (day 0) and final; manipulation check before any contact
+    when: [baseline, final]
+    scope: general
+    items:
+      - {id: ga1, dimension: anxiety, text: "When someone I like goes quiet, I start wondering whether I did something wrong."}
+      - {id: ga2, dimension: anxiety, text: "I often want more reassurance from people than they give me."}
+      - {id: ga3, dimension: anxiety, text: "I worry that people I care about don't value me as much as I value them."}
+      - {id: gv1, dimension: avoidance, text: "I prefer to keep my personal feelings to myself, even with people I'm close to."}
+      - {id: gv2, dimension: avoidance, text: "When people want to get close quickly, I feel like pulling back."}
+      - {id: gv3, dimension: avoidance, reverse: true, text: "Relying on other people comes easily to me."}
+  partner_attachment:       # repeated; partner-specific attachment anxiety & avoidance
+    when: [scheduled, final]
+    scope: partner
+    requires_contact: true
+    items:
+      - {id: pa1, dimension: anxiety, text: "When {partner} is slow to reply, I wonder whether something is wrong between us."}
+      - {id: pa2, dimension: anxiety, text: "I'm not sure {partner} values our connection as much as I do."}
+      - {id: pa3, dimension: anxiety, text: "I'd like more signs from {partner} that they enjoy talking with me."}
+      - {id: pa4, dimension: anxiety, text: "I sometimes replay my conversations with {partner}, trying to work out how they really felt."}
+      - {id: pv1, dimension: avoidance, text: "I'd rather handle my problems myself than bring them to {partner}."}
+      - {id: pv2, dimension: avoidance, text: "When {partner} gets personal, part of me wants to keep some distance."}
+      - {id: pv3, dimension: avoidance, reverse: true, text: "I'm comfortable letting {partner} see what's really going on with me."}
+      - {id: pv4, dimension: avoidance, reverse: true, text: "If something were bothering me, I could see myself telling {partner}."}
+  relationship_evaluation:  # repeated; investment-model-style evaluation + IOS-format closeness
+    when: [scheduled, final]
+    scope: partner
+    requires_contact: true
+    items:
+      - {id: ios, dimension: closeness, text: "Imagine two circles, one for you and one for {partner}. 1 = the circles don't overlap at all; 7 = they overlap almost completely. Which number best describes your connection?"}
+      - {id: sat, dimension: satisfaction, text: "Overall, I'm content with how things are going with {partner}."}
+      - {id: com, dimension: commitment, text: "I want to keep this connection with {partner} going for a long time."}
+      - {id: tru, dimension: trust, text: "I can count on {partner} to be honest with me."}
+      - {id: unc, dimension: uncertainty, text: "I don't really know where things stand with {partner}."}
+      - {id: imp, dimension: importance, text: "{partner} has become an important part of my life."}
+      - {id: cfl, dimension: conflict, text: "There is unresolved tension between {partner} and me."}
+      - {id: aff, dimension: affection, text: "I feel fond of {partner}."}
+  personality_check:        # baseline and final; personality manipulation check
+    when: [baseline, final]
+    scope: general
+    items:
+      - {id: e1, dimension: extraversion, text: "I'm someone who enjoys being around lots of people."}
+      - {id: e2, dimension: extraversion, reverse: true, text: "I'm a quiet, reserved person."}
+      - {id: a1, dimension: agreeableness, text: "I go out of my way to be considerate of others."}
+      - {id: a2, dimension: agreeableness, reverse: true, text: "I can be critical and blunt with people."}
+      - {id: c1, dimension: conscientiousness, text: "I like to plan things and follow through."}
+      - {id: c2, dimension: conscientiousness, reverse: true, text: "I tend to be disorganized."}
+      - {id: n1, dimension: neuroticism, text: "I get stressed or worried easily."}
+      - {id: n2, dimension: neuroticism, reverse: true, text: "I stay calm under pressure."}
+      - {id: o1, dimension: openness, text: "I'm drawn to new ideas, art and abstract questions."}
+      - {id: o2, dimension: openness, reverse: true, text: "I prefer the familiar to the new."}
