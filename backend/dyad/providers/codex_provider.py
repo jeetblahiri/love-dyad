@@ -69,6 +69,8 @@ class CodexProvider:
         final = None
         usage = None
         model_served = None
+        reported_model = None
+        event_types = set()
         error = None
         diagnostic = ""
         used_tool = False
@@ -78,6 +80,16 @@ class CodexProvider:
             except ValueError as exc:
                 raise FatalError("Codex returned an invalid JSON event") from exc
             kind = event.get("type")
+            event_types.add(str(kind))
+            if kind in ("header", "session.configured", "session.created", "thread.started", "turn.started", "turn.completed"):
+                for meta in (event, event.get("session"), event.get("config"), event.get("header")):
+                    if isinstance(meta, dict):
+                        if isinstance(meta.get("model_served"), str):
+                            model_served = meta["model_served"]
+                        if isinstance(meta.get("model"), str):
+                            reported_model = meta["model"]
+                            if kind == "turn.completed" and not model_served:
+                                model_served = reported_model
             if kind == "item.completed":
                 item = event["item"]
                 if item["type"] == "agent_message":
@@ -89,7 +101,6 @@ class CodexProvider:
                     used_tool = True
             elif kind == "turn.completed":
                 usage = event.get("usage")
-                model_served = event.get("model")
             elif kind == "turn.failed":
                 error = event.get("error", {}).get("message") or "Codex turn failed"
             elif kind == "error":
@@ -108,7 +119,8 @@ class CodexProvider:
             raise FatalError("Codex did not complete an isolated model turn with usage data.")
         cached = usage.get("cached_input_tokens", 0)
         written = usage.get("cache_write_input_tokens", 0)
-        return ProviderResponse(text=final, raw={"usage": usage, "auth": "chatgpt"},
+        return ProviderResponse(text=final, raw={"usage": usage, "auth": "chatgpt",
+                                "reported_model": reported_model, "event_types": sorted(event_types)},
                                 input_tokens=max(0, usage["input_tokens"] - cached - written),
                                 output_tokens=usage["output_tokens"], cache_read_tokens=cached,
                                 cache_write_tokens=written, model_served=model_served, stop_reason="end_turn")

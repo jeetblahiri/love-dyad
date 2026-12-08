@@ -1,0 +1,57 @@
+{
+  "as_of": "2026-12-08T06:35+05:30",
+  "arms": {
+    "prompt": {
+      "planned": 60,
+      "completed": 60,
+      "equivalent_runs": 60.0,
+      "minutes_per_simulation": 75.7,
+      "remaining_active_hours": 0.0
+    },
+    "both": {
+      "planned": 60,
+      "completed": 60,
+      "equivalent_runs": 60.0,
+      "minutes_per_simulation": 76.6,
+      "remaining_active_hours": 0.0
+    },
+    "engine": {
+      "planned": 60,
+      "completed": 60,
+      "equivalent_runs": 60.0,
+      "minutes_per_simulation": 72.6,
+      "remaining_active_hours": 0.0
+    },
+    "high": {
+      "planned": 30,
+      "completed": 30,
+      "equivalent_runs": 30.0,
+      "minutes_per_simulation": 89.5,
+      "remaining_active_hours": 0.0
+    },
+    "sol": {
+      "planned": 45,
+      "completed": 45,
+      "equivalent_runs": 45.0,
+      "minutes_per_simulation": 71.6,
+      "remaining_active_hours": 0.0
+    },
+    "singles": {
+      "planned": 45,
+      "completed": 45,
+      "equivalent_runs": 45.0,
+      "minutes_per_simulation": 81.4,
+      "remaining_active_hours": 0.0
+    }
+  },
+  "assumptions": "One worker per arm in parallel. Successful CLI minutes per checkpoint-equivalent run, plus four minutes of review per unfinished run. No quota, sleep or network delays in active hours. Partial runs approximate survey overhead. Scenarios are illustrative.",
+  "remaining_active_hours": 0.0,
+  "continuous_finish": "2026-12-08T06:35+05:30",
+  "calendar_days_by_online_hours_per_day": {
+    "24": 0.0,
+    "16": 0.0,
+    "12": 0.0,
+    "8": 0.0
+  },
+  "continuous_hours_if_25_percent_slower": 0.0
+}

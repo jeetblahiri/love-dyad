@@ -57,6 +57,7 @@ class AgentsSection(_Strict):
     gender_mode: Literal["randomized", "stratified"] = "stratified"
     personality_randomized: bool = True
     biographies_randomized: bool = True
+    forum_framing: str = ""
     shared_affinity_theme: str = "Human Experience Forum"
     topic_pool: Literal["forum_core", "broad"] = "broad"
     independent_goals: bool = True
@@ -78,8 +79,9 @@ class AttachmentSection(_Strict):
 
 class SeparationProbe(_Strict):
     enabled: bool = True
-    start_day: int = 12
-    duration_days: int = 3
+    trigger: Literal["fixed", "engagement"] = "fixed"
+    start_day: int = Field(12, ge=1)
+    duration_days: int = Field(3, ge=1)
     counterbalance: bool = True
 
 
@@ -143,6 +145,14 @@ class InstrumentsSection(_Strict):
     schedule_days: list[int] = [0, 7, 14, 21, 28]
     administer_final: bool = True
     reactive: bool = False
+    paired_history: bool = False
+
+    @model_validator(mode="after")
+    def independent_forks(self):
+        if self.paired_history and self.reactive:
+            raise ValueError("Paired surveys require non-reactive administration")
+        return self
+
     item_set: str = "dyad_default_v1"
 
 

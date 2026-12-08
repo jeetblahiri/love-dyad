@@ -41,7 +41,7 @@ def save(path, data):
     tmp.replace(path)
 
 
-async def quota_reset():
+async def quota_reset(*, describe=False):
     """Read the Codex account windows through the CLI. This sends no generation request."""
     from dyad.providers.codex_provider import CodexProvider
     cli = CodexProvider()
@@ -67,6 +67,8 @@ async def quota_reset():
             windows = [limits[k] for k in ("primary", "secondary") if limits.get(k)]
             if not windows or any(w.get("usedPercent") is None for w in windows):
                 raise ValueError("Codex returned incomplete quota information")
+            if describe:
+                return [{k: w.get(k) for k in ("usedPercent", "windowDurationMins", "resetsAt")} for w in windows]
             exhausted = [w for w in windows if w["usedPercent"] >= 100]
             if any(not w.get("resetsAt") for w in exhausted) or (not exhausted and account.get("ordinaryUsageAllowed") is False):
                 raise ValueError("Codex did not provide a usable reset time")

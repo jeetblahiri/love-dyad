@@ -1,0 +1,53 @@
+{
+  "purpose": "Software checks only. Mock providers cannot estimate live model or effort effects.",
+  "checks": {
+    "prompt": {
+      "days": 30,
+      "survey_rows": 48,
+      "paired_events": 24,
+      "complete_pairs": 24,
+      "trip_triggered": true,
+      "completed": true
+    },
+    "both": {
+      "days": 30,
+      "survey_rows": 48,
+      "paired_events": 24,
+      "complete_pairs": 24,
+      "trip_triggered": true,
+      "completed": true
+    },
+    "engine": {
+      "days": 30,
+      "survey_rows": 48,
+      "paired_events": 24,
+      "complete_pairs": 24,
+      "trip_triggered": true,
+      "completed": true
+    },
+    "high": {
+      "days": 30,
+      "survey_rows": 48,
+      "paired_events": 24,
+      "complete_pairs": 24,
+      "trip_triggered": true,
+      "completed": true
+    },
+    "sol": {
+      "days": 30,
+      "survey_rows": 48,
+      "paired_events": 24,
+      "complete_pairs": 24,
+      "trip_triggered": true,
+      "completed": true
+    },
+    "singles": {
+      "days": 30,
+      "survey_rows": 48,
+      "paired_events": 24,
+      "complete_pairs": 24,
+      "trip_triggered": true,
+      "completed": true
+    }
+  }
+}

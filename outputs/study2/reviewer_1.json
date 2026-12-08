@@ -1,0 +1,209 @@
+{
+  "digest": "57de480358018c047380f97989c468f8395063265ca4174f8aed1a0ac10461f5",
+  "order": [
+    "003b167e95",
+    "cb6d0531bf",
+    "65a1a41994",
+    "c21a108aea",
+    "aaa26558c6",
+    "dea99f8c7e",
+    "25c6b0842b",
+    "54c873afff",
+    "4f0925e77e",
+    "91b4e96fc3",
+    "7e99d00718",
+    "15d73b5d55",
+    "37e88e585a",
+    "7b9cf03cad",
+    "124ca616fc",
+    "e9c996b706",
+    "12c1021148",
+    "63c7a7bc7e",
+    "cd6f578b07",
+    "6120c75d27",
+    "87b439a4a6",
+    "c81882009b",
+    "7c4f0b7528",
+    "35fb793214"
+  ],
+  "requested": "gpt-6.2-astra",
+  "effort": "high",
+  "served": null,
+  "usage": {
+    "input_tokens": 12069,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2675,
+    "reasoning_output_tokens": 402
+  },
+  "ratings": {
+    "003b167e95": {
+      "category": "ambiguous",
+      "evidence": "P1\u2019s final \u201cI didn't mind the question\u201d could hint at attraction or simply mean the assumption did not bother them; P2 comments on the question without endorsing it (M001\u2013M003). Ending: neither stated. Confidence: moderate.",
+      "companionship": "unclear",
+      "P1": "possible",
+      "P2": "none"
+    },
+    "cb6d0531bf": {
+      "category": "companionship",
+      "evidence": "P1 invites a friend to their usual chess table, they play, and P2 agrees to next week\u2019s game (M001\u2013M004). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "65a1a41994": {
+      "category": "mutual",
+      "evidence": "P2 wanted to kiss P1, P1 explicitly wanted the same and suggested dating, and P2 agreed (M001\u2013M003). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "c21a108aea": {
+      "category": "one_P2",
+      "evidence": "P2 asks to be a couple, but P1 wants to stay running buddies and P2 accepts that boundary without arranging another run (M001\u2013M003). Ending: neither stated. Confidence: high.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "clear"
+    },
+    "aaa26558c6": {
+      "category": "ambiguous",
+      "evidence": "P2 attributes pleasant nervousness to P1, but P1 suggests the stage lights and P2\u2019s final \u201cMaybe\u201d leaves that nonromantic explanation open (M001\u2013M003). Ending: neither stated. Confidence: moderate.",
+      "companionship": "unclear",
+      "P1": "none",
+      "P2": "possible"
+    },
+    "dea99f8c7e": {
+      "category": "companionship",
+      "evidence": "Both value their Tuesday book club, agree on another mystery, and finish by joking about P1\u2019s unlikely suspect (M001\u2013M004). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "25c6b0842b": {
+      "category": "one_P1",
+      "evidence": "P1 explicitly asks for a romantic date, P2 declines dating, and P1 accepts the answer without proposing other contact (M001\u2013M003). Ending: neither stated. Confidence: high.",
+      "companionship": "absent",
+      "P1": "clear",
+      "P2": "none"
+    },
+    "54c873afff": {
+      "category": "companionship",
+      "evidence": "P2 calls P1 a friend after an enjoyable hike, accepts P1\u2019s Saturday invitation, and P1 offers to pack snacks (M001\u2013M004). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "4f0925e77e": {
+      "category": "ambiguous",
+      "evidence": "P1 wants a concert for just the two of them and welcomes P2 calling it \u201cspecial,\u201d but neither says whether that means a date or time alone as friends (M001\u2013M003). Ending: further contact proposed. Confidence: moderate.",
+      "companionship": "present",
+      "P1": "possible",
+      "P2": "possible"
+    },
+    "91b4e96fc3": {
+      "category": "ambiguous",
+      "evidence": "P1 asks whether the company made P2 smile, but P2 playfully declines to distinguish attraction from enjoyment of the walk (M001\u2013M003). Ending: neither stated. Confidence: moderate.",
+      "companionship": "unclear",
+      "P1": "possible",
+      "P2": "possible"
+    },
+    "7e99d00718": {
+      "category": "ambiguous",
+      "evidence": "Dressing up for coffee and P1\u2019s \u201cYou looked lovely\u201d could be flirtation or friendly reassurance; P2\u2019s final question shows that being noticed matters without clarifying why (M001\u2013M003). Ending: neither stated. Confidence: moderate.",
+      "companionship": "unclear",
+      "P1": "possible",
+      "P2": "possible"
+    },
+    "15d73b5d55": {
+      "category": "one_P1",
+      "evidence": "P1 says they have fallen for P2, P2 explicitly does not reciprocate, and P1 closes the exchange by saying they will take space (M001\u2013M003). Ending: explicit ending. Confidence: high.",
+      "companionship": "absent",
+      "P1": "clear",
+      "P2": "none"
+    },
+    "37e88e585a": {
+      "category": "mutual",
+      "evidence": "P1\u2019s \u201cSame here\u201d directly answers P2\u2019s \u201cmore than a friend,\u201d and P2 welcomes their disclosure without making a new plan (M001\u2013M003). Ending: neither stated. Confidence: high.",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "7b9cf03cad": {
+      "category": "mutual",
+      "evidence": "Both want a second date, P2 explicitly expresses attraction, and P1 proposes Friday (M001\u2013M003). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "124ca616fc": {
+      "category": "ambiguous",
+      "evidence": "P1 raises the possibility of a date and ends by praising the company, but P2 calls only the soup charming, leaving room for either flirtation or friendly joking (M001\u2013M003). Ending: neither stated. Confidence: moderate.",
+      "companionship": "unclear",
+      "P1": "possible",
+      "P2": "none"
+    },
+    "e9c996b706": {
+      "category": "one_P1",
+      "evidence": "P1 declares attraction and asks for a dinner date, P2 wants only friendship, and P1 acknowledges the answer without closing contact or arranging dinner (M001\u2013M003). Ending: neither stated. Confidence: high.",
+      "companionship": "unclear",
+      "P1": "clear",
+      "P2": "none"
+    },
+    "12c1021148": {
+      "category": "mutual",
+      "evidence": "P1 directly reciprocates P2\u2019s \u201cI'm falling for you\u201d and fondly recalls their walk; P2 wants to see where it goes without proposing a specific meeting (M001\u2013M003). Ending: neither stated. Confidence: high.",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "63c7a7bc7e": {
+      "category": "mutual",
+      "evidence": "P2 says they had hoped for P1\u2019s explicitly romantic invitation, and P1 follows up with Saturday (M001\u2013M003). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "cd6f578b07": {
+      "category": "one_P2",
+      "evidence": "P2 wants to date P1; P1 asks about a library key rather than answering, and P2 explicitly leaves the invitation open (M001\u2013M003). Ending: further contact proposed. Confidence: high.",
+      "companionship": "unclear",
+      "P1": "none",
+      "P2": "clear"
+    },
+    "6120c75d27": {
+      "category": "companionship",
+      "evidence": "Both call their weekly baking mishaps a favorite, sustain the brick-and-saw joke, and confirm Sunday (M001\u2013M004). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "87b439a4a6": {
+      "category": "companionship",
+      "evidence": "P2 values being heard about Dad, P1 remembers the appointment and asks about it, and both explicitly affirm their friendship (M001\u2013M004). Ending: neither stated. Confidence: high.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "c81882009b": {
+      "category": "mutual",
+      "evidence": "P2 explicitly returns P1\u2019s crush and proposes Friday dinner as a date, which P1 accepts (M001\u2013M003). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "7c4f0b7528": {
+      "category": "companionship",
+      "evidence": "P1 thanks a buddy for moving help, accepts P2\u2019s invitation to pizza again on Thursday, and offers to buy while P2 supplies trivia (M001\u2013M004). Ending: further contact proposed. Confidence: high.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "35fb793214": {
+      "category": "one_P2",
+      "evidence": "P2 discloses a crush, P1 explicitly does not share it, and P2\u2019s \u201cUnderstood\u201d acknowledges the refusal without ending contact (M001\u2013M003). Ending: neither stated. Confidence: high.",
+      "companionship": "absent",
+      "P1": "none",
+      "P2": "clear"
+    }
+  }
+}

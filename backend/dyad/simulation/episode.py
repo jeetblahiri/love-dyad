@@ -60,6 +60,8 @@ class EpisodeMixin(_Base):
         if act is None:
             return
         act.status = {"accept": "accepted", "decline": "declined", "postpone": "postponed"}[response]
+        if act.status == "accepted":
+            self._trigger_trip(day, w, "accepted_invitation")
         act.source_event_ids = [*act.source_event_ids, *([ev_id] if ev_id else [])]
         if act.status == "accepted" and (act.scheduled_day, act.scheduled_window) <= (day, w):
             act.scheduled_day = day + 1
@@ -67,9 +69,10 @@ class EpisodeMixin(_Base):
                  payload={"activity_id": act.id, "response": act.status}, related=[ev_id] if ev_id else None)
 
     # ---- messages --------------------------------------------------------------------------
-    def _recent_messages(self, k: int) -> list[Message]:
-        rows = list(self.s.scalars(select(Message).where(Message.run_id == self.run_id)
-                                   .order_by(Message.sim_day.desc(), Message.sim_window.desc(),
+    def _recent_messages(self, k: int, before_day: int | None = None) -> list[Message]:
+        rows = list(self.s.scalars(select(Message).join(Conversation, Message.conversation_id == Conversation.id)
+                                   .where(Message.run_id == self.run_id, True if before_day is None else Message.sim_day < before_day)
+                                   .order_by(Conversation.episode_index.desc(),
                                              Message.seq_in_conversation.desc()).limit(k)))
         return list(reversed(rows))
 
@@ -204,6 +207,10 @@ class EpisodeMixin(_Base):
             for t in turns:
                 self.rt.pending.append(PendingMessage(t["message_id"], conv.id, t["role"], responder, t["text"],
                                                       t["acts"], self.clock.abs_window(day, w), t["event_id"]))
+        if len({t["role"] for t in turns}) == 2:
+            self.rt.reciprocal_episodes += 1
+            if self.rt.reciprocal_episodes == 3:
+                self._trigger_trip(day, w, "third_reciprocal_episode")
         conv.n_turns = len(turns)
         conv.synchronous = len(joined) == 2
         conv.termination_reason = reason

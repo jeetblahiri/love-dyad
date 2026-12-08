@@ -123,7 +123,7 @@ class SimulationRunner(CognitionMixin, EpisodeMixin):
         for role in ("A", "B"):
             evs += individual_schedule(self.exp_seed, self.persona_pair_id, role, self.duration, n)
         probe = self.cfg.simulation.probes.separation_reunion
-        if probe.enabled and self.probe_role:
+        if probe.enabled and self.probe_role and probe.trigger == "fixed":
             evs += separation_probe(self.probe_role, probe.start_day, probe.duration_days, self.duration)
         by_day: dict[int, list[WorldEvent]] = {}
         for e in evs:
@@ -169,7 +169,33 @@ class SimulationRunner(CognitionMixin, EpisodeMixin):
 
     def _separated(self, role: str, day: int) -> bool:
         p = self.cfg.simulation.probes.separation_reunion
-        return is_separated(self.probe_role, role, day, p.start_day, p.duration_days, p.enabled)
+        start = self.rt.trip_start if p.trigger == "engagement" else p.start_day
+        return start is not None and is_separated(self.probe_role, role, day, start, p.duration_days, p.enabled)
+
+    def _trigger_trip(self, day: int, w: int, reason: str) -> None:
+        p = self.cfg.simulation.probes.separation_reunion
+        if not (p.enabled and self.probe_role and p.trigger == "engagement") or self.rt.trip_start is not None:
+            return
+        self.rt.trip_start = day + 1
+        self.log("trip_triggered", day, w, payload={"reason": reason, "start_day": day + 1,
+                                                    "return_day": day + 1 + p.duration_days})
+        notice = self._trip_events()[0]
+        ev = self.log("probe_event", day, w, agent_role=self.probe_role, visibility="agent_private",
+                      payload={**notice.to_dict(), "window": w})
+        me = self.rt.agents[self.probe_role]
+        me.day_log.append(notice.description)
+        me.day_event_ids.append(ev.id)
+
+    def _trip_events(self):
+        if self.rt.trip_start is None:
+            return []
+        p = self.cfg.simulation.probes.separation_reunion
+        start = self.rt.trip_start
+        return separation_probe(self.probe_role, start, p.duration_days, start + p.duration_days)
+
+    def _events_today(self, day):
+        # Derived from checkpoint state so rollback and resume cannot reschedule the trip.
+        return [*self.schedule.get(day, []), *(e for e in self._trip_events() if e.day == day)]
 
     def _availability(self, role: str, day: int, w: int) -> tuple[bool, str]:
         if self._separated(role, day):
@@ -220,7 +246,9 @@ class SimulationRunner(CognitionMixin, EpisodeMixin):
             first = "initiate_conversation"
             menu = [first, "invite_activity"] + menu
         if me.knows_partner and not incoming:
-            menu.append("take_space")
+            contact = pending or me.last_sent_abs is not None or me.last_received_abs is not None
+            if contact and day > (me.taking_space_until or 0):
+                menu.append("take_space")
             if self.cfg.simulation.allow_relationship_termination and self.rt.episodes and not me.ended_relationship_day:
                 menu.append("end_relationship")
         if self._pending_invitation_for(role) is not None and not incoming:
@@ -316,7 +344,7 @@ class SimulationRunner(CognitionMixin, EpisodeMixin):
             self.rt.agents[r].day_log = []
             self.rt.agents[r].day_event_ids = []
         self.log("day_started", day, 0, payload={"weekday": self.clock.weekday(day)})
-        for e in self.schedule.get(day, []):
+        for e in self._events_today(day):
             if e.visibility == "public":
                 self.log("world_event", day, e.window, visibility="public", payload=e.to_dict())
             else:

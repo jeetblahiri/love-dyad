@@ -59,8 +59,8 @@ class CognitionMixin(_Base):
                  related=[cause_event_id] if cause_event_id else None)
 
     # ---- perception helpers ----------------------------------------------------------------
-    def _thread(self, k: int) -> list[dict[str, Any]]:
-        rows = self._recent_messages(k)
+    def _thread(self, k: int, before_day: int | None = None) -> list[dict[str, Any]]:
+        rows = self._recent_messages(k, before_day)
         out = []
         for m in rows:
             role = self.role_of[m.sender_agent_id]
@@ -120,7 +120,7 @@ class CognitionMixin(_Base):
         return f"{days} day{'s' if days != 1 else ''}"
 
     def _events_text(self, role: str, day: int) -> str:
-        evs = [e for e in self.schedule.get(day, []) if e.visibility == "public" or e.target_role == role]
+        evs = [e for e in self._events_today(day) if e.visibility == "public" or e.target_role == role]
         if not evs:
             return ""
         return "Today: " + " ".join(f"{e.title}: {e.description}" for e in evs)
@@ -202,7 +202,8 @@ class CognitionMixin(_Base):
                                trigger=trigger, interpretation=({k: v for k, v in res.parsed.items() if k != "ratings"}
                                                                 if res.success else {"missing": res.error_category}),
                                candidates=res.parsed["ratings"] if res.success else [],
-                               feasibility={"menu": menu, "all_actions": list(WINDOW_ACTIONS)},
+                               feasibility={"menu": menu, "all_actions": list(WINDOW_ACTIONS),
+                                            "own_message_unanswered": bool(sh.get("own_message_unanswered"))},
                                engine_weights=biases, probabilities=sel.probabilities,
                                selected_action=sel.action or "missing", selection_source=sel.source,
                                rng_draw=sel.draw, llm_call_id=res.call_id, event_id=ev.id))
@@ -298,38 +299,66 @@ class CognitionMixin(_Base):
             me = self.rt.agents[role]
             pf = self.first[self.rt.other(role)]
             had_contact = me.last_sent_abs is not None or me.last_received_abs is not None
+            paired = self.cfg.instruments.paired_history
             for name, inst in instruments_for(self.cfg.instruments.item_set, occasion).items():
-                if inst.get("requires_contact") and not had_contact:
-                    self.s.add(InstrumentResponse(run_id=self.run_id, agent_id=self.agent_ids[role], instrument=name,
-                                                  sim_day=day, items={"reason": "no_contact"}, scores={},
-                                                  reactive=self.cfg.instruments.reactive, missing=True))
-                    continue
-                items = [{**it, "text": it["text"].replace("{partner}", pf), "scope": inst["scope"]} for it in inst["items"]]
-                user = prompts.render(prompts.INSTRUMENT, first=self.first[role],
+                items = [{**it, "text": it["text"].replace("{partner}", pf), "scope": inst["scope"]}
+                         for it in inst["items"]]
+                template = prompts.INSTRUMENT.replace(
+                    "Use a scale from 1 (strongly disagree) to 7 (strongly agree).",
+                    inst.get("scale", "Use a scale from 1 (strongly disagree) to 7 (strongly agree)."))
+                base = prompts.render(template, first=self.first[role],
                                       items="\n".join(f"{it['id']}: {it['text']}" for it in items))
-                res = self._call(role, "instrument", user, self.ctx[role].hints(self.rt, me, items=items), day, w)
-                if not res.success:
-                    self.s.add(InstrumentResponse(run_id=self.run_id, agent_id=self.agent_ids[role], instrument=name,
-                                                  sim_day=day, items={"error": res.error_category}, scores={},
-                                                  reactive=self.cfg.instruments.reactive, missing=True,
-                                                  llm_call_id=res.call_id))
-                    continue
-                answers = {a["item_id"]: a["value"] for a in res.parsed["answers"]}
-                sc = score(inst, answers)
-                self.s.add(InstrumentResponse(run_id=self.run_id, agent_id=self.agent_ids[role], instrument=name,
-                                              sim_day=day, items=answers, scores=sc,
-                                              reactive=self.cfg.instruments.reactive, llm_call_id=res.call_id))
-                if name in ("relationship_evaluation", "partner_attachment"):
-                    self.s.add(RelationshipState(run_id=self.run_id, perspective_agent_id=self.agent_ids[role],
-                                                 channel="self_report", sim_day=day, sim_window=w,
-                                                 dims={f"{name}.{k}": round((v - 1) / 6, 4) for k, v in sc.items()}))
-                self.log("instrument_administered", day, w, agent_role=role, visibility="research_only",
-                         source_version=INSTRUMENT_VERSION,
-                         payload={"instrument": name, "occasion": occasion, "item_set": item_set["name"],
-                                  "validated": item_set.get("validated", False), "scores": sc,
-                                  "llm_call_id": res.call_id})
-                if self.cfg.instruments.reactive:  # explicit reactivity ablation only
-                    me.day_log.append(f"You answered a questionnaire about {pf}: {sc}")
+                scores = {}
+                for arm in (("persona", "grounded") if paired else ("legacy",)):
+                    # Existing metrics use the unsuffixed primary (grounded in paired studies).
+                    key = name + "_persona" if arm == "persona" else name
+                    row = InstrumentResponse(run_id=self.run_id, agent_id=self.agent_ids[role], instrument=key,
+                                             sim_day=day, items={}, scores={}, missing=True,
+                                             reactive=self.cfg.instruments.reactive)
+                    self.s.add(row)
+                    if inst.get("requires_contact") and not had_contact:
+                        row.items = {"reason": "no_contact"}
+                        continue
+                    user = base
+                    hints = self.ctx[role].hints(self.rt, me, items=items)
+                    if arm == "persona":
+                        hints.update(rel={}, state={}, knows_partner=False)
+                    if arm == "grounded":
+                        ctx = self.ctx[role]
+                        memories = self.mem[role].retrieve(pf, k=6, day=day, window=w, purpose="instrument",
+                                                            reason="private survey", survey_partner=pf)
+                        before = None
+                        if self._separated(role, day):
+                            before = self.rt.trip_start or self.cfg.simulation.probes.separation_reunion.start_day
+                        history = [ctx.rel_text(me), ctx.mem_text(memories), ctx.thread_text(self._thread(4, before))]
+                        user = "\n".join([*history, base])
+                    res = self._call(role, "instrument", user, hints, day, w)
+                    row.llm_call_id = res.call_id
+                    if not res.success:
+                        row.items = {"error": res.error_category}
+                        continue
+                    raw = res.parsed["answers"]
+                    answers = {a["item_id"]: a["value"] for a in raw}
+                    if len(raw) != len(answers) or set(answers) != {it["id"] for it in items}:
+                        row.items = {"error": "invalid_item_set", "answers": raw}
+                        continue
+                    sc = score(inst, answers)
+                    row.items, row.scores, row.missing = answers, sc, False
+                    scores[arm] = sc
+                    if arm != "persona" and name in ("relationship_evaluation", "partner_attachment"):
+                        self.s.add(RelationshipState(run_id=self.run_id, perspective_agent_id=self.agent_ids[role],
+                                                     channel="self_report", sim_day=day, sim_window=w,
+                                                     dims={f"{name}.{k}": round((v - 1) / 6, 4) for k, v in sc.items()}))
+                    self.log("instrument_administered", day, w, agent_role=role, source_version=INSTRUMENT_VERSION,
+                             payload={"instrument": key, "arm": arm, "occasion": occasion, "item_set": item_set["name"],
+                                      "validated": item_set.get("validated", False), "scores": sc, "llm_call_id": res.call_id})
+                    if self.cfg.instruments.reactive:
+                        me.day_log.append(f"You answered a questionnaire about {pf}: {sc}")
+                if paired:
+                    delta = ({k: round(v - scores["persona"][k], 4) for k, v in scores["grounded"].items()}
+                             if len(scores) == 2 else None)
+                    self.log("instrument_history_delta", day, w, agent_role=role, source_version=INSTRUMENT_VERSION,
+                             payload={"instrument": name, "occasion": occasion, "delta": delta})
 
     def _snapshot(self, day: int, w: int) -> None:
         for role in ("A", "B"):

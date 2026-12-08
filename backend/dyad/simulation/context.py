@@ -71,6 +71,9 @@ class AgentContext:
             personality="\n".join(describe_personality(me.personality)),
             tendencies_block=("\n" + block + "\n") if block else "\n", routine=_routine_text(me.routine), goals=goals)
 
+        if cfg.agents.forum_framing:
+            self.system += "\n" + cfg.agents.forum_framing
+
     # ---- structured hints (mock agent) -----------------------------------------------------
     def hints(self, rt: RuntimeState, me_rt: AgentRuntime, **extra: Any) -> dict[str, Any]:
         h = {

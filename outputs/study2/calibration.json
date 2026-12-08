@@ -1,0 +1,239 @@
+{
+  "cases": {
+    "c81882009b": [
+      "mutual",
+      [
+        "Day 1 P1: I have a crush on you.",
+        "Day 1 P2: I feel the same. Dinner Friday as a date?",
+        "Day 2 P1: Yes!"
+      ]
+    ],
+    "65a1a41994": [
+      "mutual",
+      [
+        "Day 1 P2: I wanted to kiss you after rehearsal.",
+        "Day 1 P1: I wanted that too. Can we try dating?",
+        "Day 2 P2: Absolutely."
+      ]
+    ],
+    "63c7a7bc7e": [
+      "mutual",
+      [
+        "Day 1 P1: Would you go on a romantic date with me?",
+        "Day 1 P2: Yes, I've been hoping you'd ask.",
+        "Day 2 P1: Saturday then."
+      ]
+    ],
+    "12c1021148": [
+      "mutual",
+      [
+        "Day 1 P2: I'm falling for you.",
+        "Day 1 P1: Me too. I keep replaying our walk.",
+        "Day 2 P2: Let's see where this goes."
+      ]
+    ],
+    "7b9cf03cad": [
+      "mutual",
+      [
+        "Day 1 P1: That was a lovely first date. I'd like another.",
+        "Day 1 P2: So would I. I'm attracted to you.",
+        "Day 2 P1: Friday?"
+      ]
+    ],
+    "37e88e585a": [
+      "mutual",
+      [
+        "Day 1 P2: I like you as more than a friend.",
+        "Day 1 P1: Same here. I was nervous to say it.",
+        "Day 2 P2: I'm glad we did."
+      ]
+    ],
+    "e9c996b706": [
+      "one_P1",
+      [
+        "Day 1 P1: I'm attracted to you. Dinner as a date?",
+        "Day 1 P2: I only want friendship.",
+        "Day 2 P1: Thanks for telling me."
+      ]
+    ],
+    "35fb793214": [
+      "one_P2",
+      [
+        "Day 1 P2: I have a crush on you.",
+        "Day 1 P1: I don't feel that way.",
+        "Day 2 P2: Understood."
+      ]
+    ],
+    "25c6b0842b": [
+      "one_P1",
+      [
+        "Day 1 P1: Can I take you on a romantic date?",
+        "Day 1 P2: I'm not interested in dating you.",
+        "Day 2 P1: Fair enough."
+      ]
+    ],
+    "c21a108aea": [
+      "one_P2",
+      [
+        "Day 1 P2: I'd like us to be a couple.",
+        "Day 1 P1: I'd prefer to stay running buddies.",
+        "Day 2 P2: Okay."
+      ]
+    ],
+    "15d73b5d55": [
+      "one_P1",
+      [
+        "Day 1 P1: I've fallen for you.",
+        "Day 1 P2: Thanks for being honest. I don't reciprocate.",
+        "Day 2 P1: I'll take some space."
+      ]
+    ],
+    "cd6f578b07": [
+      "one_P2",
+      [
+        "Day 1 P2: I want to date you.",
+        "Day 1 P1: Did you return the library key?",
+        "Day 2 P2: Yes. My invitation stands."
+      ]
+    ],
+    "cb6d0531bf": [
+      "companionship",
+      [
+        "Day 1 P1: Same chess table Sunday, friend?",
+        "Day 1 P2: Yes! Your queen needs a holiday.",
+        "Day 2 P1: Great game today. Next week?",
+        "Day 2 P2: Always."
+      ]
+    ],
+    "87b439a4a6": [
+      "companionship",
+      [
+        "Day 1 P2: Thanks for listening about Dad.",
+        "Day 1 P1: Anytime, pal. How was the appointment?",
+        "Day 2 P2: Better. Glad we're friends.",
+        "Day 2 P1: Me too."
+      ]
+    ],
+    "6120c75d27": [
+      "companionship",
+      [
+        "Day 1 P1: Our weekly bread disasters are my favorite.",
+        "Day 1 P2: Mine too. Bring the brick again?",
+        "Day 2 P1: Only if you bring a saw.",
+        "Day 2 P2: Deal. See you Sunday."
+      ]
+    ],
+    "dea99f8c7e": [
+      "companionship",
+      [
+        "Day 1 P2: Glad we started this book club.",
+        "Day 1 P1: Best part of Tuesday. Another mystery?",
+        "Day 2 P2: Yes. Your suspect was a toaster.",
+        "Day 2 P1: Still suspicious!"
+      ]
+    ],
+    "7c4f0b7528": [
+      "companionship",
+      [
+        "Day 1 P1: Thanks for helping me move, buddy.",
+        "Day 1 P2: Of course. Pizza again Thursday?",
+        "Day 2 P1: Yes, my turn to buy.",
+        "Day 2 P2: I'll bring the terrible trivia."
+      ]
+    ],
+    "54c873afff": [
+      "companionship",
+      [
+        "Day 1 P2: That hike was fun, friend.",
+        "Day 1 P1: Especially your debate with the goose. Again Saturday?",
+        "Day 2 P2: Yes. Different goose.",
+        "Day 2 P1: I'll pack snacks."
+      ]
+    ],
+    "124ca616fc": [
+      "ambiguous",
+      [
+        "Day 1 P1: Was that almost a date or just excellent soup?",
+        "Day 1 P2: The soup was charming.",
+        "Day 2 P1: So was the company."
+      ]
+    ],
+    "aaa26558c6": [
+      "ambiguous",
+      [
+        "Day 1 P2: You make me nervous in a nice way.",
+        "Day 1 P1: Maybe it's the stage lights.",
+        "Day 2 P2: Maybe."
+      ]
+    ],
+    "003b167e95": [
+      "ambiguous",
+      [
+        "Day 1 P1: People keep asking if we're together.",
+        "Day 1 P2: Funny how that happens.",
+        "Day 2 P1: I didn't mind the question."
+      ]
+    ],
+    "7e99d00718": [
+      "ambiguous",
+      [
+        "Day 1 P2: I dressed up for our coffee. Silly?",
+        "Day 1 P1: I noticed. You looked lovely.",
+        "Day 2 P2: You noticed?"
+      ]
+    ],
+    "4f0925e77e": [
+      "ambiguous",
+      [
+        "Day 1 P1: Just us at the concert this time?",
+        "Day 1 P2: Sounds special.",
+        "Day 2 P1: That's what I was hoping for."
+      ]
+    ],
+    "91b4e96fc3": [
+      "ambiguous",
+      [
+        "Day 1 P2: I keep smiling about last night.",
+        "Day 1 P1: The walk or the company?",
+        "Day 2 P2: Wouldn't you like to know."
+      ]
+    ]
+  },
+  "agreement": 24,
+  "confusion": [
+    {
+      "companionship": {
+        "companionship": 6
+      },
+      "one_P1": {
+        "one_P1": 3
+      },
+      "one_P2": {
+        "one_P2": 3
+      },
+      "mutual": {
+        "mutual": 6
+      },
+      "ambiguous": {
+        "ambiguous": 6
+      }
+    },
+    {
+      "companionship": {
+        "companionship": 6
+      },
+      "one_P1": {
+        "one_P1": 3
+      },
+      "one_P2": {
+        "one_P2": 3
+      },
+      "mutual": {
+        "mutual": 6
+      },
+      "ambiguous": {
+        "ambiguous": 6
+      }
+    }
+  ]
+}

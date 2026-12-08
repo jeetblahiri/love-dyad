@@ -5,6 +5,7 @@ read-only. Outputs are the small input tables used by pdfLaTeX.
 """
 import json
 import re
+import sqlite3
 from pathlib import Path
 
 import numpy as np
@@ -43,12 +44,12 @@ def texrows(name, rows):
 
 def fmt(x, decimals=2):
     if x is None:
-        return r"\textemdash"
+        return r"\textendash"
     value = f"{x:.{decimals}f}"
     return "$" + value + "$"
 
 def interval(c, field):
-    return r"\textemdash" if c.get(field) is None else "$[" + ", ".join(f"{v:.2f}" for v in c[field]) + "]$"
+    return r"\textendash" if c.get(field) is None else "$[" + ", ".join(f"{v:.2f}" for v in c[field]) + "]$"
 
 def check_attachment_questionnaires(forms):
     """Match the completed partner-attachment forms to the actual model requests."""
@@ -112,6 +113,30 @@ def check_relationship_evaluations(forms, agents):
     assert round(r_msg_eng, 3) == 0.963 and p_msg_eng < 1e-150
     assert round(r_msg_sr, 3) == -0.095 and round(p_msg_sr, 3) == 0.122
     return completed
+
+
+def paired_evidence(diff, margin=None, scale=2**-.5):
+    """Two-sided JZS paired t Bayes factor via the half-normal precision mixture."""
+    from scipy.integrate import quad
+    x = np.asarray(diff.dropna(), dtype=float)
+    n = len(x)
+    if scale <= 0 or (margin is not None and margin <= 0):
+        raise ValueError("Prior scale and equivalence margin must be positive")
+    if n < 2 or np.std(x) == 0:
+        return dict(n=n, bf01=None, reason="insufficient variation")
+    mean, se = float(x.mean()), float(x.std(ddof=1)/np.sqrt(n))
+    df = n-1
+    q = (mean/se)**2/df
+    def integrand(z):
+        inv = z*z/(z*z+n*scale**2)
+        return np.sqrt(2*inv/np.pi)*np.exp(-z*z/2 + n/2*(np.log1p(q)-np.log1p(q*inv)))
+    bf10 = quad(integrand, 0, np.inf, epsabs=1e-12)[0]
+    h = t.ppf(.95, df)*se
+    out = dict(n=n, mean=mean, ci90=[mean-h,mean+h], cauchy_scale=scale, bf01=1/bf10)
+    if margin is not None:
+        lower, upper = t.sf((mean+margin)/se,df), t.cdf((mean-margin)/se,df)
+        out.update(margin=margin,p_lower=lower,p_upper=upper,p_tost=max(lower,upper),differences=x.tolist())
+    return out
 
 
 def _block_paired(series_a, series_b):
@@ -227,14 +252,18 @@ def exploratory_analyses(dyads, agents, msgs, convs, decs, acts, events):
         ]),
     ]
     rows, results = [], {}
+    evidence = {}
     for layer, specs in layers:
         rows.append([r"\addlinespace[2pt]\multicolumn{6}{@{}l}{\itshape " + layer + "}"])
         for label, comp, sa, sb, dec in specs:
             diff = (sa - sb).dropna()
             n_b, mean_b, lo_b, hi_b, p_b = _block_paired(sa, sb)
+            margin = 1 if label.startswith("Follow-up while") else None
+            evidence[label+" "+comp] = paired_evidence(diff, margin)
             dz = mean_b / diff.std(ddof=1)
             results[(label, comp)] = (mean_b, lo_b, hi_b, dz, p_b)
             rows.append([label, comp, fmt(mean_b, dec), f"$[{lo_b:.{dec}f},\\,{hi_b:.{dec}f}]$", fmt(dz, 2), p_fmt(p_b)])
+    (HERE/"paired_evidence.json").write_text(json.dumps(evidence, indent=2, allow_nan=False)+"\n")
     # texrows appends a row terminator; the layer header rows only need the terminator.
     texrows("layers", [r if len(r) > 1 else [r[0]] for r in rows])
     for key, val in results.items():
@@ -275,9 +304,9 @@ def exploratory_analyses(dyads, agents, msgs, convs, decs, acts, events):
         ["", "Tagged \\texttt{relationship\\_talk}", "$2 / 5{,}653$", "$0.04\\%$"],
         ["", "Tagged \\texttt{seek\\_reassurance}", "$0 / 5{,}653$", "$0.00\\%$"],
         ["", "Therapeutic or affection markers", "$0 / 5{,}653$", "$0.00\\%$"],
-        [r"\midrule Episode appraisals ($n=1{,}028$)", "Mean valence ($-1$ to $+1$)", r"\textemdash", "$+0.79$"],
-        ["", "Mean enjoyment / felt understood (0--1)", r"\textemdash", "$0.79 / 0.80$"],
-        ["", "Mean conflict / rejection signal (0--1)", r"\textemdash", "$0.010 / 0.015$"],
+        [r"\midrule Episode appraisals ($n=1{,}028$)", "Mean valence ($-1$ to $+1$)", r"\textendash", "$+0.79$"],
+        ["", "Mean enjoyment / felt understood (0--1)", r"\textendash", "$0.79$ / $0.80$"],
+        ["", "Mean conflict / rejection signal (0--1)", r"\textendash", "$0.010$ / $0.015$"],
         [r"\midrule Commitments \& endings", "Agreed activities missed", "$363 / 505$", "$71.9\\%$"],
         ["", "Runs reaching formal conflict", "$1 / 150$", "$0.67\\%$"],
         ["", "Breakup openers with ``Take care.''", "$50 / 55$", "$90.9\\%$"],
@@ -348,6 +377,225 @@ def role_reversal_table(forms, episodes):
     texrows("reversals", rows)
 
 
+def study2_analyses():
+    """Verify Study 2 300-run outcomes, rubric calibration, and paired history surveys."""
+    s2_res = json.loads((ROOT / "outputs/study2/results.json").read_text())
+    s2_cal = json.loads((ROOT / "outputs/study2/calibration.json").read_text())
+    assert s2_cal["agreement"] == 24
+    for rev_conf in s2_cal["confusion"]:
+        assert rev_conf["mutual"]["mutual"] == 6 and rev_conf["companionship"]["companionship"] == 6
+        assert rev_conf["ambiguous"]["ambiguous"] == 6
+        assert rev_conf["one_P1"]["one_P1"] == 3 and rev_conf["one_P2"]["one_P2"] == 3
+
+    arm_order = [
+        ("prompt", "Prompt (reference)"),
+        ("engine", "Engine only"),
+        ("both", "Combined"),
+        ("high", "High effort"),
+        ("sol", "Sol actor"),
+        ("singles", "Singles forum"),
+    ]
+    total_runs = sum(len(s2_res["arms"][a]["completed"]) for a, _ in arm_order)
+    assert total_runs == 300
+    paired_completed = sum(
+        h["delta"] is not None
+        for arm in s2_res["arms"].values()
+        for run in arm["completed"].values()
+        for h in run["history"]
+    )
+    assert paired_completed == 6326
+
+    contacted = sum(
+        run["values"]["messages"] > 0
+        for arm in s2_res["arms"].values()
+        for run in arm["completed"].values()
+    )
+    romance_positive = sum(
+        (run["values"]["mutual_1"] or 0) + (run["values"]["one_sided_1"] or 0)
+        + (run["values"]["mutual_2"] or 0) + (run["values"]["one_sided_2"] or 0)
+        for arm in s2_res["arms"].values()
+        for run in arm["completed"].values()
+    )
+    assert contacted == 287 and romance_positive == 0
+
+    trips = [
+        run["trip"]
+        for arm in s2_res["arms"].values()
+        for run in arm["completed"].values()
+        if run["trip"] is not None
+    ]
+    reunited = sum(
+        run["values"]["observed_reunion_windows"] is not None
+        for arm in s2_res["arms"].values()
+        for run in arm["completed"].values()
+        if run["trip"] is not None
+    )
+    assert len(trips) == 162 and reunited == 133
+    assert sum(tr["reason"] == "accepted_invitation" for tr in trips) == 108
+    assert sum(tr["reason"] == "third_reciprocal_episode" for tr in trips) == 54
+
+    r1 = [run["ratings"][0] for arm in s2_res["arms"].values() for run in arm["completed"].values()]
+    r2 = [run["ratings"][1] for arm in s2_res["arms"].values() for run in arm["completed"].values()]
+    s2_cats = ["no_contact", "limited", "companionship", "ambiguous"]
+    s2_tab = pd.crosstab(pd.Series(r1), pd.Series(r2)).reindex(index=s2_cats, columns=s2_cats, fill_value=0)
+    assert int(s2_tab.to_numpy().trace()) == 288
+
+    restraint_pat = re.compile(
+        r"\b(?:push|pushy|pushing|chase|chasing|needy|clingy|too eager|over-?eager|desperate|"
+        r"double-?text\w*|bombard\w*|smother\w*|nag\w*|intrusive|hover\w*|come on too strong|"
+        r"coming on too strong)\b",
+        re.I,
+    )
+    s2_data = ROOT / "data/study2"
+    arm_rows = []
+    d30_frames = []
+    tot_msgs_s2 = 0
+    tot_reas_s2 = 0
+    for arm, label in arm_order:
+        runs_dict = s2_res["arms"][arm]["completed"]
+        n_runs = len(runs_dict)
+        f_a = sum(r["exposure"][role]["followups"] for r in runs_dict.values() for role in ("A", "B") if r["exposure"][role]["style"] == "anxious")
+        e_a = sum(r["exposure"][role]["eligible"] for r in runs_dict.values() for role in ("A", "B") if r["exposure"][role]["style"] == "anxious")
+        f_v = sum(r["exposure"][role]["followups"] for r in runs_dict.values() for role in ("A", "B") if r["exposure"][role]["style"] == "avoidant")
+        e_v = sum(r["exposure"][role]["eligible"] for r in runs_dict.values() for role in ("A", "B") if r["exposure"][role]["style"] == "avoidant")
+
+        db = sqlite3.connect(f"file:{s2_data / arm / 'study.sqlite3'}?mode=ro", uri=True)
+        ag = pd.read_sql_query(
+            """select r.id as run_id, d.block_index, d.orientation, a.id as agent_id, a.attachment_style as style
+               from runs r join dyads d on r.dyad_id=d.id join agents a on a.dyad_id=d.id
+               where r.status='completed' and d.condition_code='anxious_avoidant'""",
+            db,
+        )
+        ep = pd.read_sql_query(
+            """select run_id, initiator_agent_id as agent_id, count(*) as inits
+               from conversations
+               where n_turns > 0 and initiation_type in ('first_contact', 'spontaneous', 'activity_invite')
+               group by run_id, initiator_agent_id""",
+            db,
+        )
+        ag = ag.merge(ep, on=["run_id", "agent_id"], how="left")
+        ag["inits"] = ag["inits"].fillna(0)
+        piv = ag.pivot(index=["block_index", "orientation"], columns="style", values="inits")
+        both_av = int(((piv["anxious"] - piv["avoidant"]).unstack("orientation") > 0).all(axis=1).sum())
+
+        decs = pd.read_sql_query(
+            """select dl.feasibility, dl.interpretation, dl.candidates
+               from decision_logs dl join runs r on dl.run_id=r.id join agents a on dl.agent_id=a.id
+               where r.status='completed' and dl.trigger='free_time' and dl.selected_action!='missing'
+               and a.attachment_style='anxious'""",
+            db,
+        )
+        wait_rest = []
+        for row in decs.itertuples():
+            feas = json.loads(row.feasibility)
+            if not (feas.get("own_message_unanswered") and "initiate_conversation" in feas["menu"]):
+                continue
+            interp = json.loads(row.interpretation) if isinstance(row.interpretation, str) else {}
+            txt = f"{interp.get('situation_interpretation', '')} {interp.get('private_feeling', '')}"
+            for c in (json.loads(row.candidates) if isinstance(row.candidates, str) else []):
+                if c["action"] in ("initiate_conversation", "invite_activity"):
+                    txt += " " + str(c.get("rationale", ""))
+            wait_rest.append(bool(restraint_pat.search(txt)))
+        rest_pct = 100 * np.mean(wait_rest)
+
+        m_tags = pd.read_sql_query("select self_tags from messages", db)
+        tot_msgs_s2 += len(m_tags)
+        tot_reas_s2 += sum("seek_reassurance" in json.loads(s) for s in m_tags["self_tags"].dropna())
+
+        ir = pd.read_sql_query(
+            """select ir.run_id, ir.agent_id, ir.instrument, ir.scores,
+                      a.attachment_style as style, d.condition_code as condition
+               from instrument_responses ir
+               join runs r on ir.run_id=r.id join dyads d on r.dyad_id=d.id join agents a on ir.agent_id=a.id
+               where r.status='completed' and ir.missing=0 and ir.sim_day=30""",
+            db,
+        )
+        ir["base"] = ir["instrument"].str.replace("_persona$", "", regex=True)
+        ir["mode"] = np.where(ir["instrument"].str.endswith("_persona"), "p", "g")
+        ir_piv = ir.pivot_table(index=["run_id", "agent_id", "style", "condition", "base"], columns="mode", values="scores", aggfunc="first").dropna().reset_index()
+        rm = pd.read_sql_query(
+            """select r.id as run_id, coalesce((select count(*) from messages m where m.run_id=r.id), 0) as msgs
+               from runs r where r.status='completed'""",
+            db,
+        )
+        ir_piv = ir_piv.merge(rm, on="run_id")
+        ir_piv["arm"] = arm
+        d30_frames.append(ir_piv)
+
+        arm_rows.append([
+            label,
+            n_runs,
+            f"${piv['anxious'].mean():.2f}$ / ${piv['avoidant'].mean():.2f}$",
+            f"{both_av}/15",
+            f"${100 * f_a / e_a:.1f}\\%$ / ${100 * f_v / e_v:.1f}\\%$",
+            f"${rest_pct:.1f}\\%$",
+            "0",
+        ])
+
+    assert tot_msgs_s2 == 9995 and tot_reas_s2 == 0
+    texrows("study2_arms", arm_rows)
+
+    d30 = pd.concat(d30_frames, ignore_index=True)
+    cl = d30[d30["base"] == "relationship_evaluation"].copy()
+    cl["p_val"] = cl["p"].map(lambda s: json.loads(s)["closeness"])
+    cl["g_val"] = cl["g"].map(lambda s: json.loads(s)["closeness"])
+    pa = d30[d30["base"] == "partner_attachment"].copy()
+    for dim in ("avoidance", "anxiety"):
+        pa[f"{dim}_p"] = pa["p"].map(lambda s: json.loads(s)[dim])
+        pa[f"{dim}_g"] = pa["g"].map(lambda s: json.loads(s)[dim])
+
+    assert len(cl) == len(pa) == 571
+    r_cl_p, _ = pearsonr(cl["msgs"], cl["p_val"])
+    r_cl_g, _ = pearsonr(cl["msgs"], cl["g_val"])
+    r_av_p, _ = pearsonr(pa["msgs"], pa["avoidance_p"])
+    r_av_g, _ = pearsonr(pa["msgs"], pa["avoidance_g"])
+    r_ax_p, _ = pearsonr(pa["msgs"], pa["anxiety_p"])
+    r_ax_g, _ = pearsonr(pa["msgs"], pa["anxiety_g"])
+    assert round(r_cl_p, 3) == 0.033 and round(r_cl_g, 3) == 0.691
+    assert round(r_av_p, 3) == -0.019 and round(r_av_g, 3) == -0.755
+
+    def sfmt(v):
+        return f"${'+' if v >= 0 else ''}{v:.2f}$"
+
+    hist_rows = [
+        [
+            "IOS closeness (1--7, $n=571$)",
+            fmt(cl["p_val"].mean()),
+            fmt(cl["g_val"].mean()),
+            sfmt((cl["g_val"] - cl["p_val"]).mean()),
+            f"${r_cl_p:+.2f} \\rightarrow {{{r_cl_g:+.2f}}}$",
+        ],
+        [
+            "ECR-RS avoidance (1--7, $n=571$)",
+            fmt(pa["avoidance_p"].mean()),
+            fmt(pa["avoidance_g"].mean()),
+            sfmt((pa["avoidance_g"] - pa["avoidance_p"]).mean()),
+            f"${r_av_p:+.2f} \\rightarrow {{{r_av_g:+.2f}}}$",
+        ],
+        [
+            "ECR-RS anxiety (1--7, $n=571$)",
+            fmt(pa["anxiety_p"].mean()),
+            fmt(pa["anxiety_g"].mean()),
+            sfmt((pa["anxiety_g"] - pa["anxiety_p"]).mean()),
+            f"${r_ax_p:+.2f} \\rightarrow {{{r_ax_g:+.2f}}}$",
+        ],
+        [r"\addlinespace[2pt]\multicolumn{5}{@{}l}{\itshape Day-30 ECR-RS anxiety in \texttt{A/V} pairs by implementation channel (anxious / avoidant)}"],
+    ]
+    for arm, title in [("prompt", "Prompt arm"), ("engine", "Engine arm"), ("both", "Combined arm")]:
+        sub = pa[(pa["arm"] == arm) & (pa["condition"] == "anxious_avoidant")]
+        means = sub.groupby("style")[["anxiety_p", "anxiety_g"]].mean()
+        da = means.loc["anxious", "anxiety_g"] - means.loc["anxious", "anxiety_p"]
+        dv = means.loc["avoidant", "anxiety_g"] - means.loc["avoidant", "anxiety_p"]
+        hist_rows.append([
+            f"{title} ($n={len(sub)}$ agents)",
+            f"${means.loc['anxious', 'anxiety_p']:.2f}$ / ${means.loc['avoidant', 'anxiety_p']:.2f}$",
+            f"${means.loc['anxious', 'anxiety_g']:.2f}$ / ${means.loc['avoidant', 'anxiety_g']:.2f}$",
+            f"${da:+.2f}$ / ${dv:+.2f}$",
+            r"\textendash",
+        ])
+    texrows("study2_history", hist_rows)
+
+
 def main():
     d = pd.read_csv(EXPORT / "analysis/dyad_level.csv").set_index("run_id")
     d_reset = d.reset_index()
@@ -361,6 +609,7 @@ def main():
     role_reversal_table(check_attachment_questionnaires(forms), ep)
     check_relationship_evaluations(forms, agents)
     exploratory_analyses(d_reset, agents, m, ep, decs, acts, events)
+    study2_analyses()
     j = json.loads((EXPORT / "analysis/latest_analysis.json").read_text())
     assert len(d) == d.index.nunique() == 150 and d.duration_days.sum() == 9000
     assert set(d.index) == set(j["cohort"]["included_run_ids"])
@@ -390,6 +639,7 @@ def main():
         pd.DataFrame({"day":times,"row":4-i}).to_csv(OUT/f"figures/case{i+1}.dat",sep=" ",index=False)
     sets = [[],[],[]]
     raw,adjusted=[],[]
+    contrasts = []
     for c in j["contrasts"]:
         outcome=c["outcome"]
         a,b=c["contrast"].split(" − ")
@@ -399,6 +649,7 @@ def main():
             assert len(diff)==c["n_blocks"] and np.isclose(diff.mean(),c["estimate"])
             h=diff.sem()*t.ppf(.975,len(diff)-1)
             assert np.allclose([diff.mean()-h,diff.mean()+h],c["ci95_t"])
+            contrasts.append(dict(outcome=outcome, contrast=c["contrast"], **paired_evidence(diff)))
             raw.append(ttest_1samp(diff,0).pvalue)
             adjusted.append(c["p_adjusted"])
         position=list(METRICS).index(outcome)
@@ -407,7 +658,7 @@ def main():
         if not lines or lines[-1][0]!=outcome:
             lines.append((outcome,r"\addlinespace[2.4pt]\multicolumn{6}{@{}l}{\itshape "+METRICS[outcome]+r"} \\"))
         n=c.get("n_blocks")
-        text=" & ".join([ARMS[a][1]+" $-$ "+ARMS[b][1],str(n) if n is not None else r"\textemdash",
+        text=" & ".join([ARMS[a][1]+" $-$ "+ARMS[b][1],str(n) if n is not None else r"\textendash",
                         fmt(c.get("estimate")),interval(c,"ci95_t"),interval(c,"ci95"),
                         fmt(c["p_adjusted"],3)])+r" \\"
         lines.append((outcome,text))
@@ -429,6 +680,7 @@ def main():
             data.append([4-k+(.12 if i==0 else -.12),beta,beta-lo,hi-beta])
         pd.DataFrame(data,columns=["row","estimate","low","high"]).to_csv(OUT/f"figures/{scale}.dat",sep=" ",index=False)
     rev=[]
+    (HERE/"contrast_bayes.json").write_text(json.dumps(contrasts, indent=2, allow_nan=False)+"\n")
     for i in [1,2]:
         f=ROOT/f"outputs/dyad-codex-ratings/Reviewer_{i}.csv"
         rev.append(pd.read_csv(f).set_index("case_id").overall.sort_index())

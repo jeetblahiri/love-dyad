@@ -332,10 +332,14 @@ def compute_run_metrics(run_id: str) -> dict[str, Any]:
         exp = s.get(Experiment, run.experiment_id)
         sim = ExperimentConfig.model_validate(exp.config).simulation
         pcfg = sim.probes.separation_reunion
-        if pcfg.enabled and probe_role and pcfg.start_day <= D:
+        start = pcfg.start_day
+        if pcfg.trigger == "engagement":
+            trigger = s.scalar(select(Event).where(Event.run_id == run_id, Event.event_type == "trip_triggered"))
+            start = trigger.payload["start_day"] if trigger else None
+        if pcfg.enabled and probe_role and start is not None and start <= D:
             target = ids[probe_role]
             nw = len(sim.windows)
-            reunion_day = pcfg.start_day + pcfg.duration_days
+            reunion_day = start + pcfg.duration_days
             reunion_abs = reunion_day * nw
             after = [m for m in msgs if m.sim_day * nw + m.sim_window >= reunion_abs]
             if after:
@@ -344,10 +348,14 @@ def compute_run_metrics(run_id: str) -> dict[str, Any]:
             else:
                 put("reunion_latency_windows", max(0, (D + 1) * nw - reunion_abs) if reunion_day <= D else None)
                 put("reunion_initiated_by_target", None)
-            notice_day = max(1, pcfg.start_day - 1)
-            put("separation_notice_given", 1 if any(m.sender_agent_id == target and notice_day <= m.sim_day < pcfg.start_day
-                                                    for m in msgs) else 0)
-            put("messages_to_absent_partner", sum(m.sender_agent_id != target and pcfg.start_day <= m.sim_day < reunion_day
+            notice_day = max(1, start - 1)
+            notice_messages = select(Event.id).where(Event.run_id == run_id, Event.event_type == "message",
+                                                      Event.agent_id == target, Event.sim_day >= notice_day,
+                                                      Event.sim_day < start)
+            if pcfg.trigger == "engagement":
+                notice_messages = notice_messages.where(Event.seq > trigger.seq)
+            put("separation_notice_given", int(s.scalar(notice_messages.limit(1)) is not None))
+            put("messages_to_absent_partner", sum(m.sender_agent_id != target and start <= m.sim_day < reunion_day
                                                   for m in msgs))
         else:
             for k in ("reunion_latency_windows", "reunion_initiated_by_target", "separation_notice_given",

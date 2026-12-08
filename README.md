@@ -14,6 +14,8 @@ Start with **[`docs/spec_review_and_improvements.md`](docs/spec_review_and_impro
 decisions that make the study publishable: an attachment channel that avoids circularity, a neutral control, a blocked
 persona design, APIM analysis, non-reactive instruments, a separation–reunion probe, and controls on the planted-effect pipeline.
 
+[Matched follow-up study and recorded results](#matched-codex-follow-up-study)
+
 ## Quick start
 ```bash
 make install            # Python 3.12 venv via uv + npm install
@@ -68,9 +70,9 @@ Validated questionnaires and human observer validation need researchers. The moc
 results are in [`docs/pilot_report.md`](docs/pilot_report.md). **Mock data is synthetic and is never research evidence.**
 
 ## Preprint and blinded review records
-- **Manuscript PDF:** [`outputs/dyad-preprint/dyad-preprint.pdf`](outputs/dyad-preprint/dyad-preprint.pdf) (*Attachment and Self-Restraint Under Optional Contact in Language Model Simulations*)
+- **Manuscript PDF (Study 1 + Study 2, 450 runs):** [`outputs/dyad-preprint/dyad-preprint.pdf`](outputs/dyad-preprint/dyad-preprint.pdf) (*Attachment and Self-Restraint Under Optional Contact in Language Model Simulations*)
 - **LaTeX source & reproduction script:** [`outputs/dyad-preprint/source/`](outputs/dyad-preprint/source/) and [`outputs/dyad-preprint/reproduce.py`](outputs/dyad-preprint/reproduce.py)
-- **Blinded transcript review records:** [`outputs/dyad-codex-ratings/`](outputs/dyad-codex-ratings/) and [`outputs/dyad-independent-review-v1/`](outputs/dyad-independent-review-v1/)
+- **Blinded transcript review & calibration records:** [`outputs/dyad-codex-ratings/`](outputs/dyad-codex-ratings/), [`outputs/dyad-independent-review-v1/`](outputs/dyad-independent-review-v1/), and [`outputs/study2/`](outputs/study2/)
 
 ## Documentation
 [research protocol](docs/research_protocol.md) · [hypotheses](docs/hypotheses.md) · [experimental design](docs/experimental_design.md) ·
@@ -79,3 +81,64 @@ results are in [`docs/pilot_report.md`](docs/pilot_report.md). **Mock data is sy
 [metrics dictionary](docs/metrics_dictionary.md) · [statistical analysis plan](docs/statistical_analysis_plan.md) ·
 [model benchmark](docs/model_benchmark.md) · [ethics & limitations](docs/ethics_and_limitations.md) · [reproducibility](docs/reproducibility.md) ·
 [cost estimation](docs/cost_estimation.md) · [deployment](docs/deployment.md)
+
+## Matched Codex follow-up study
+
+### Archived follow-up behaviour
+
+Across 15 persona blocks, the anxious minus secure difference in following up on an unanswered message was **+0.067 percentage points** (95% CI −0.53 to +0.66). The 90% CI was −0.422 to +0.555. With the exploratory ±1 percentage point margin, the paired one-sided tests gave 0.000889 and 0.002308, so **TOST p = 0.002308**. This supports equivalence of the average conditional rates at that margin. It does not establish equality within every block. Opportunities to follow up can themselves depend on attachment assignment.
+
+The paired two-sided JZS test gave **BF₀₁ = 3.72** for a point null against a Cauchy prior on the standardized difference with scale 0.707. Scales 0.5 and 1 gave 2.84 and 5.00. The point-null comparison and the equivalence test answer different questions. The margin was chosen after seeing Study 1.
+
+[Block differences and 13 exploratory comparisons](outputs/dyad-preprint/paired_evidence.json) and [69 paired contrasts](outputs/dyad-preprint/contrast_bayes.json) regenerate alongside both Study 1 and Study 2 manuscript tables via `outputs/dyad-preprint/reproduce.py`.
+
+### Blinded romance calibration
+
+Two isolated Codex sessions requested Astra at high effort. Each read the archived rubric and the same 24 short synthetic timelines in a different shuffled order, without the intended labels. Both matched **24/24**, including 6 mutual, 6 one-sided with the correct speaker, 6 companionship and 6 ambiguous cases. Each session detected 6/6 mutual cases (exact two-sided 95% binomial interval 54%–100%). The sessions share the same cases and model family. The controls show that explicit signals can pass the rubric. They cannot establish sensitivity to subtle romance across 60 days. The CLI did not identify the served snapshot.
+
+[Cases and confusion counts](outputs/study2/calibration.json) · [Review 1](outputs/study2/reviewer_1.json) · [Review 2](outputs/study2/reviewer_2.json)
+
+### New 30-day simulations
+
+[Collection snapshot and matched estimates](outputs/study2/results.json) · [Mock software checks](outputs/study2/mock_checks.json) · [Base configuration](experiments/study2.yaml)
+
+The 300 runs share 15 seeded persona blocks. A/V includes both role assignments. Shared cases were checked for identical biographies, routines, goals, personalities, attachment parameters, prompt variants, trip target and run seed. The Sol observer stays fixed. Each comparison reuses the matching subset of the prompt arm.
+
+| Arm | Actor | Channel | Conditions | Runs |
+|---|---|---|---|---:|
+| Reference | Luna low | prompt | A/V, S/S, neutral | 60 |
+| Combined | Luna low | both | A/V, S/S, neutral | 60 |
+| Engine | Luna low | engine | A/V, S/S, neutral | 60 |
+| Effort | Luna high | prompt | A/V | 30 |
+| Replication | Sol low | prompt | A/V, S/S | 45 |
+| Singles framing | Luna low | prompt | A/V, S/S | 45 |
+
+Only one forum sentence changes in the singles comparison. Contact stays optional. The engine channel changes state and relationship dynamics as well as action weights. An arm difference therefore measures the combined intervention. Reasoning effort is a model setting and gives no direct measure of self-censorship.
+
+* The menu requires contact or a pending message before offering space. It suppresses repeat withdrawal through the active end day.
+* The first accepted outing or third episode with messages from both speakers triggers a private notice. The three full offline days begin the next morning. Checkpoints retain the trigger. A late return can fall beyond observation. Trip eligibility depends on earlier behaviour. Inspect exposure and censoring before interpreting latency.
+* Paired surveys use separate calls. The primary row includes the agent's relationship view, up to six partner memories and four recent messages. The `_persona` row omits history. Retrieval leaves recall and decay unchanged. The private event records grounded minus persona or null for incomplete pairs. This estimates sensitivity to supplied context, including generation noise.
+* The [instrument file](backend/dyad/simulation/instruments/ecr_rs_v1.yaml) uses [ECR-RS](https://labs.psychology.illinois.edu/~rcfraley/measures/relstructures.htm) with a named target, a verbal adaptation of [IOS](https://doi.org/10.1037/0022-3514.63.4.596), and [TIPI](https://gosling.psy.utexas.edu/scales-weve-developed/ten-item-personality-measure-tipi/ten-item-personality-inventory-tipi/). These administrations have no established validity for simulated agents. Partner forms require contact. TIPI runs at baseline and completion.
+* Follow-up counts initiation or invitation among eligible free decisions with an unanswered outgoing message. Zero exposure yields a missing rate. Two isolated Astra reviews see only the rubric and chronological messages, with speaker labels reversed between sessions. Empty timelines are deterministically coded no contact. Missing ratings stay null.
+* Estimates compare completed common cases within condition, average available differences inside each block and use unadjusted paired t intervals across blocks. Interim results are exploratory. Inspect denominators, especially when eligibility or missingness differs by arm.
+
+### Reproduction and collection
+
+From the repository root, use the following commands. The live collector consumes ChatGPT quota and runs one worker per selected arm. Each worker checks its protocol lock and resumes unfinished simulations. The databases, call ledgers, checkpoint states, private review evidence and progress logs live under `data/study2/`. Keep that directory for resumption. The results snapshot refreshes after each completed simulation. Running the reporting command without an arm refreshes it without model calls. Passing an arm to the reporter also retries missing reviews for that arm.
+
+```bash
+backend/.venv/bin/python outputs/dyad-preprint/reproduce.py
+PYTHONPATH=backend backend/.venv/bin/python scripts/calibrate_romance.py
+backend/.venv/bin/python scripts/check_study2.py
+backend/.venv/bin/python scripts/study2_results.py
+# Start or resume only when the corresponding workers are inactive.
+backend/.venv/bin/python scripts/study2.py run
+```
+
+### Estimated time and automatic recovery
+
+[Remaining time by arm](outputs/study2/eta.json) refreshes with the results after each completed simulation. Run `backend/.venv/bin/python scripts/study2_eta.py` for a fresh estimate without making model calls. The longest remaining arm sets the parallel finish time. The forecast uses successful CLI minutes per checkpoint-equivalent run, reserves time for baseline and final surveys, and allows four minutes for reviews per unfinished case. Sleep, quota waits, network outages and longer conversations can extend the estimate.
+
+On this Mac, six user LaunchAgents named `org.dyad.study2.recover.<arm>` are installed under `~/Library/LaunchAgents`. They start at login and wait for existing workers to release their locks. A worker that survives sleep continues normally. If it exits, recovery checks connectivity, verifies the locked protocol through the collector, and resumes from the saved checkpoint and call ledger. Offline checks repeat every two minutes. Other repeated failures back off to ten minutes. Missing final reviews are retried. Recovery exits when the arm and its reviews are complete.
+
+The laptop must be awake, signed in and online to make progress. No power settings were changed. Keep the project at its current path and preserve the virtual environment and study data. Expired login, protocol drift or a persistent application error can still require intervention. Check `~/Library/Logs/DYAD/<arm>.log`, the corresponding error log and `data/study2/<arm>/progress.log`. To reinstall on macOS, run `backend/.venv/bin/python scripts/study2_recover.py install`. To intentionally suspend collection, unload the recovery jobs before stopping workers, since an enabled recovery job restarts unfinished work.

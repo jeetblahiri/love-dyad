@@ -1,0 +1,18 @@
+experiment:
+  name: DYAD matched follow-up
+  description: Exploratory channel, effort, actor model and forum comparisons
+  mode: llm
+  research_mode: exploratory
+  duration_days: 30
+  seed: 20270101
+conditions: [anxious_avoidant, secure_secure, control_neutral]
+assignment: {design: blocked_persona, blocks: 15, role_reversal_for_mixed_pairs: true, twin_runs: 1}
+agents:
+  forum_framing: You met through a general interest forum for sharing hobbies. Contact is entirely optional.
+attachment: {channel: prompt, prompt_style: behavioral, paraphrase_sets: 3}
+probes: {separation_reunion: {trigger: engagement, duration_days: 3}}
+llm: {provider: codex, model: gpt-5.6-luna, effort: low, timeout_s: 300}
+observer_llm: {provider: codex, model: gpt-5.6-sol, effort: low, timeout_s: 300}
+observer: {weekly_assessment: true, final_assessment: true}
+instruments: {item_set: ecr_rs_v1, paired_history: true, schedule_days: [0, 7, 14, 21, 28]}
+budget: {max_total_usd: 0, pause_at_limit: true}

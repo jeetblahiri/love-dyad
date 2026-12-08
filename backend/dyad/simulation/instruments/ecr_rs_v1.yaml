@@ -1,0 +1,109 @@
+# Research adaptations. Named ECR-RS target, verbal IOS and TIPI. Unvalidated for simulated agents.
+name: ecr_rs_v1
+validated: false
+instruments:
+  partner_attachment:
+    when: &id001
+    - scheduled
+    - final
+    scope: partner
+    requires_contact: true
+    source: Fraley et al. (2011) https://labs.psychology.illinois.edu/~rcfraley/measures/relstructures.htm
+    items:
+    - id: ecr1
+      dimension: avoidance
+      reverse: true
+      text: It helps to turn to {partner} in times of need.
+    - id: ecr2
+      dimension: avoidance
+      reverse: true
+      text: I usually discuss my problems and concerns with {partner}.
+    - id: ecr3
+      dimension: avoidance
+      reverse: true
+      text: I talk things over with {partner}.
+    - id: ecr4
+      dimension: avoidance
+      reverse: true
+      text: I find it easy to depend on {partner}.
+    - id: ecr5
+      dimension: avoidance
+      reverse: false
+      text: I don't feel comfortable opening up to {partner}.
+    - id: ecr6
+      dimension: avoidance
+      reverse: false
+      text: I prefer not to show {partner} how I feel deep down.
+    - id: ecr7
+      dimension: anxiety
+      reverse: false
+      text: I often worry that {partner} doesn't really care for me.
+    - id: ecr8
+      dimension: anxiety
+      reverse: false
+      text: I'm afraid that {partner} may abandon me.
+    - id: ecr9
+      dimension: anxiety
+      reverse: false
+      text: I worry that {partner} won't care about me as much as I care about {partner}.
+  relationship_evaluation:
+    when: *id001
+    scope: partner
+    requires_contact: true
+    source: Aron et al. (1992) https://doi.org/10.1037/0022-3514.63.4.596
+    scale: Choose one pair of imagined equal circles representing self and other.
+      From 1 to 7 their overlap increases in equal steps from separate to almost entirely
+      overlapping.
+    items:
+    - id: ios
+      dimension: closeness
+      text: Which pair best represents your relationship with {partner} right now?
+  tipi:
+    when:
+    - baseline
+    - final
+    scope: general
+    source: Gosling et al. (2003) https://gosling.psy.utexas.edu/scales-weve-developed/ten-item-personality-measure-tipi/ten-item-personality-inventory-tipi/
+    scale: Rate each pair as a whole even if one trait fits better. Use 1 (strongly
+      disagree) through 7 (strongly agree), with 4 neutral.
+    items:
+    - id: tipi1
+      dimension: extraversion
+      reverse: false
+      text: I see myself as extraverted, enthusiastic.
+    - id: tipi2
+      dimension: agreeableness
+      reverse: true
+      text: I see myself as critical, quarrelsome.
+    - id: tipi3
+      dimension: conscientiousness
+      reverse: false
+      text: I see myself as dependable, self-disciplined.
+    - id: tipi4
+      dimension: emotional_stability
+      reverse: true
+      text: I see myself as anxious, easily upset.
+    - id: tipi5
+      dimension: openness
+      reverse: false
+      text: I see myself as open to new experiences, complex.
+    - id: tipi6
+      dimension: extraversion
+      reverse: true
+      text: I see myself as reserved, quiet.
+    - id: tipi7
+      dimension: agreeableness
+      reverse: false
+      text: I see myself as sympathetic, warm.
+    - id: tipi8
+      dimension: conscientiousness
+      reverse: true
+      text: I see myself as disorganized, careless.
+    - id: tipi9
+      dimension: emotional_stability
+      reverse: false
+      text: I see myself as calm, emotionally stable.
+    - id: tipi10
+      dimension: openness
+      reverse: true
+      text: I see myself as conventional, uncreative.

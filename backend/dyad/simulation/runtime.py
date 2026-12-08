@@ -47,6 +47,8 @@ class RuntimeState:
     last_hash: str
     agents: dict[str, AgentRuntime]
     pending: list[PendingMessage] = field(default_factory=list)
+    reciprocal_episodes: int = 0
+    trip_start: int | None = None
     episode_counter: int = 0
     episodes: list[dict[str, Any]] = field(default_factory=list)   # {day, abs, initiator, spontaneous}
     last_contact_abs: int | None = None

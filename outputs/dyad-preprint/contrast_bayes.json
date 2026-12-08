@@ -1,0 +1,830 @@
+[
+  {
+    "outcome": "initiation_asymmetry",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 13,
+    "mean": -0.04285714285714285,
+    "ci90": [
+      -0.22719370503849864,
+      0.14147941932421296
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.3348040813675346
+  },
+  {
+    "outcome": "initiation_asymmetry",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 11,
+    "mean": -0.21645021645021645,
+    "ci90": [
+      -0.5780846330363043,
+      0.14518420013587136
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.0735985598865594
+  },
+  {
+    "outcome": "initiation_asymmetry",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 13,
+    "mean": -0.03663003663003662,
+    "ci90": [
+      -0.34314936566679877,
+      0.26988929240672554
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.5235302317949633
+  },
+  {
+    "outcome": "initiation_asymmetry",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 13,
+    "mean": 0.018406593406593418,
+    "ci90": [
+      -0.23325535853870652,
+      0.27006854535189334
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.56764451973205
+  },
+  {
+    "outcome": "initiation_asymmetry",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 14,
+    "mean": -0.06567896389324962,
+    "ci90": [
+      -0.19158587042878544,
+      0.0602279426422862
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.571095090708423
+  },
+  {
+    "outcome": "initiation_asymmetry",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 14,
+    "mean": -0.13282312925170067,
+    "ci90": [
+      -0.38049131149781723,
+      0.11484505299441589
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.519883235312413
+  },
+  {
+    "outcome": "messages",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 15,
+    "mean": -6.866666666666666,
+    "ci90": [
+      -30.332678484382654,
+      16.59934515104932
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.3913121771194032
+  },
+  {
+    "outcome": "messages",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": -10.8,
+    "ci90": [
+      -33.5872188171073,
+      11.987218817107298
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.8180987073720356
+  },
+  {
+    "outcome": "messages",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -19.333333333333332,
+    "ci90": [
+      -44.30579173540055,
+      5.6391250687338825
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.7552445664391
+  },
+  {
+    "outcome": "messages",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -2.033333333333333,
+    "ci90": [
+      -23.614896227586293,
+      19.548229560919623
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.765408927290365
+  },
+  {
+    "outcome": "messages",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 14.966666666666667,
+    "ci90": [
+      -6.108241881439975,
+      36.04157521477331
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.9725472482609707
+  },
+  {
+    "outcome": "messages",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 1.0,
+    "ci90": [
+      -22.623890231068366,
+      24.623890231068366
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.8022951609591007
+  },
+  {
+    "outcome": "episodes",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 15,
+    "mean": -1.1333333333333333,
+    "ci90": [
+      -6.7817438450921195,
+      4.515077178425452
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.6069352801459122
+  },
+  {
+    "outcome": "episodes",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": -2.4,
+    "ci90": [
+      -8.256253725475432,
+      3.4562537254754315
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.037081715450431
+  },
+  {
+    "outcome": "episodes",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -2.3333333333333335,
+    "ci90": [
+      -8.035883202499736,
+      3.369216535833069
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.039212393780942
+  },
+  {
+    "outcome": "episodes",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.5,
+    "ci90": [
+      -4.760040886792366,
+      3.760040886792366
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.740146014621202
+  },
+  {
+    "outcome": "episodes",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 3.1666666666666665,
+    "ci90": [
+      -1.236329090857239,
+      7.569662424190572
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.9412328281746498
+  },
+  {
+    "outcome": "episodes",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 1.1,
+    "ci90": [
+      -3.8595965288028276,
+      6.059596528802828
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.5632509466003577
+  },
+  {
+    "outcome": "active_days",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.3333333333333333,
+    "ci90": [
+      -4.738006316144732,
+      4.071339649478066
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.7817556168757123
+  },
+  {
+    "outcome": "active_days",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": -1.6,
+    "ci90": [
+      -6.114428508308134,
+      2.914428508308134
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.213593481633862
+  },
+  {
+    "outcome": "active_days",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -1.3333333333333333,
+    "ci90": [
+      -5.632781264397137,
+      2.9661145977304706
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.3433593473630427
+  },
+  {
+    "outcome": "active_days",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.9333333333333333,
+    "ci90": [
+      -3.9607608103370477,
+      2.0940941436703815
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.3484531019067814
+  },
+  {
+    "outcome": "active_days",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 2.6333333333333333,
+    "ci90": [
+      -0.60806375904358,
+      5.874730425710247
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.6310891144304076
+  },
+  {
+    "outcome": "active_days",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.8333333333333334,
+    "ci90": [
+      -2.761583504250187,
+      4.428250170916853
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.541267362402877
+  },
+  {
+    "outcome": "reciprocity_index",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 13,
+    "mean": 0.003471291417982525,
+    "ci90": [
+      -0.09022725336813159,
+      0.09716983620409664
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.587498903511376
+  },
+  {
+    "outcome": "reciprocity_index",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 11,
+    "mean": -0.0704684235467788,
+    "ci90": [
+      -0.23821144800453892,
+      0.0972746009109813
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.6315802393914787
+  },
+  {
+    "outcome": "reciprocity_index",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 13,
+    "mean": -0.16305167649112803,
+    "ci90": [
+      -0.33237123993705536,
+      0.0062678869547992955
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.129335598738817
+  },
+  {
+    "outcome": "reciprocity_index",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 13,
+    "mean": -0.05327465826564603,
+    "ci90": [
+      -0.20634105389747673,
+      0.09979173736618466
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.0430238402604473
+  },
+  {
+    "outcome": "reciprocity_index",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 14,
+    "mean": -0.01539047765088086,
+    "ci90": [
+      -0.080670093088731,
+      0.04988913778696928
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.4318161116915964
+  },
+  {
+    "outcome": "reciprocity_index",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 14,
+    "mean": -0.0032828976499170476,
+    "ci90": [
+      -0.11096278181310393,
+      0.10439698651326984
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.6999894808759817
+  },
+  {
+    "outcome": "conflict_count",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.06666666666666667,
+    "ci90": [
+      -0.050754009051659416,
+      0.18408734238499275
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.482094057290648
+  },
+  {
+    "outcome": "reunion_latency_windows",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 15,
+    "mean": -11.2,
+    "ci90": [
+      -50.5541486378749,
+      28.154148637874908
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.412632569661025
+  },
+  {
+    "outcome": "reunion_latency_windows",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 51.6,
+    "ci90": [
+      16.459534844804523,
+      86.74046515519548
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 0.33501897548407417
+  },
+  {
+    "outcome": "reunion_latency_windows",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 38.6,
+    "ci90": [
+      -1.2338037967125643,
+      78.43380379671257
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.176265086628167
+  },
+  {
+    "outcome": "reunion_latency_windows",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 16.833333333333332,
+    "ci90": [
+      -22.370083810164157,
+      56.03675047683082
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.9716713548527407
+  },
+  {
+    "outcome": "reunion_latency_windows",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.23333333333333334,
+    "ci90": [
+      -39.44186271229965,
+      39.90852937896632
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.8115087673078265
+  },
+  {
+    "outcome": "reunion_latency_windows",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.1,
+    "ci90": [
+      -32.173243378785486,
+      32.37324337878549
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.811639962167783
+  },
+  {
+    "outcome": "sr_closeness_divergence_final",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 13,
+    "mean": 0.15384615384615385,
+    "ci90": [
+      -0.44637005232416116,
+      0.7540623600164689
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.2818401169402405
+  },
+  {
+    "outcome": "sr_closeness_divergence_final",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 11,
+    "mean": -0.09090909090909091,
+    "ci90": [
+      -0.545146408692806,
+      0.36332822687462407
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.1760146616211893
+  },
+  {
+    "outcome": "sr_closeness_divergence_final",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 13,
+    "mean": 0.7692307692307693,
+    "ci90": [
+      0.22947129819476897,
+      1.3089902402667697
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 0.37145154103562233
+  },
+  {
+    "outcome": "sr_closeness_divergence_final",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 13,
+    "mean": 0.2692307692307692,
+    "ci90": [
+      -0.2798789949756711,
+      0.8183405334372096
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.5958726826999956
+  },
+  {
+    "outcome": "sr_closeness_divergence_final",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 14,
+    "mean": 0.07142857142857142,
+    "ci90": [
+      -0.32081652454713816,
+      0.46367366740428106
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.538980821724995
+  },
+  {
+    "outcome": "sr_closeness_divergence_final",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 14,
+    "mean": 0.32142857142857145,
+    "ci90": [
+      -0.139021061763613,
+      0.781878204620756
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.9562793449673404
+  },
+  {
+    "outcome": "sr_closeness_divergence_final",
+    "contrast": "anxious_avoidant \u2212 secure_anxious",
+    "n": 14,
+    "mean": 0.25,
+    "ci90": [
+      -0.09419367483160562,
+      0.5941936748316057
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.8614075082952188
+  },
+  {
+    "outcome": "sr_closeness_divergence_final",
+    "contrast": "anxious_avoidant \u2212 secure_avoidant",
+    "n": 14,
+    "mean": -0.21428571428571427,
+    "ci90": [
+      -0.5319800284431254,
+      0.10340859987169684
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.0366674502335442
+  },
+  {
+    "outcome": "closeness_divergence_final",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.0013999999999999978,
+    "ci90": [
+      -0.0110046903404241,
+      0.008204690340424103
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.7019977055193958
+  },
+  {
+    "outcome": "closeness_divergence_final",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.0010400000000000008,
+    "ci90": [
+      -0.007237243919235418,
+      0.00931724391923542
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.729831792424076
+  },
+  {
+    "outcome": "closeness_divergence_final",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.0004733333333333358,
+    "ci90": [
+      -0.01045213389520156,
+      0.009505467228534887
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.7998972716937414
+  },
+  {
+    "outcome": "closeness_divergence_final",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.002636666666666667,
+    "ci90": [
+      -0.0031416748856309793,
+      0.008415008218964314
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.879587715699713
+  },
+  {
+    "outcome": "closeness_divergence_final",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.007030000000000003,
+    "ci90": [
+      -0.0031905279652132135,
+      0.01725052796521322
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.0506430764287926
+  },
+  {
+    "outcome": "closeness_divergence_final",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.0019433333333333325,
+    "ci90": [
+      -0.009852361439690965,
+      0.0059656947730243005
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.5094298338272085
+  },
+  {
+    "outcome": "lsm",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 12,
+    "mean": -0.07625833333333336,
+    "ci90": [
+      -0.14820272793785233,
+      -0.004313938728814373
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 0.8862064002842539
+  },
+  {
+    "outcome": "lsm",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 10,
+    "mean": -0.042390000000000004,
+    "ci90": [
+      -0.11018517295045083,
+      0.025405172950450812
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.908387372298781
+  },
+  {
+    "outcome": "lsm",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 10,
+    "mean": -0.08388,
+    "ci90": [
+      -0.1634765686493414,
+      -0.004283431350658604
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 0.8452176915374113
+  },
+  {
+    "outcome": "lsm",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 10,
+    "mean": -0.059945000000000005,
+    "ci90": [
+      -0.10682101970414724,
+      -0.013068980295852767
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 0.5123921138992579
+  },
+  {
+    "outcome": "lsm",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 14,
+    "mean": -0.042175000000000004,
+    "ci90": [
+      -0.09036162969731049,
+      0.006011629697310478
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.3983421674636072
+  },
+  {
+    "outcome": "lsm",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 14,
+    "mean": -0.09625357142857142,
+    "ci90": [
+      -0.15495866214117843,
+      -0.03754848071596442
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 0.20887311756285498
+  },
+  {
+    "outcome": "engagement_slope",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 15,
+    "mean": 2.0376030378812156e-05,
+    "ci90": [
+      -0.014974337783623086,
+      0.015015089844380708
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.8116806791711677
+  },
+  {
+    "outcome": "engagement_slope",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.007653977956839866,
+    "ci90": [
+      -0.003049657858103989,
+      0.018357613771783722
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.9554963115244766
+  },
+  {
+    "outcome": "engagement_slope",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.010928961748633882,
+    "ci90": [
+      0.0008602025167829992,
+      0.020997720980484764
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 0.9003763009879131
+  },
+  {
+    "outcome": "engagement_slope",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.007102898953412985,
+    "ci90": [
+      -0.0024868144932956556,
+      0.016692612400121626
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 1.8676499668586781
+  },
+  {
+    "outcome": "engagement_slope",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.008836713902009826,
+    "ci90": [
+      -0.024097775251281314,
+      0.006424347447261662
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.441204851307913
+  },
+  {
+    "outcome": "engagement_slope",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.0003260164860609429,
+    "ci90": [
+      -0.016444595307189933,
+      0.015792562335068046
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.8095429654281796
+  },
+  {
+    "outcome": "activities_completed",
+    "contrast": "control_neutral \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.2,
+    "ci90": [
+      -1.1445928551516766,
+      0.7445928551516767
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.5845033975539917
+  },
+  {
+    "outcome": "activities_completed",
+    "contrast": "anxious_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.13333333333333333,
+    "ci90": [
+      -0.9552780633616159,
+      0.6886113966949493
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.676377670529429
+  },
+  {
+    "outcome": "activities_completed",
+    "contrast": "avoidant_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": -0.2,
+    "ci90": [
+      -1.3165994517495563,
+      0.9165994517495564
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.647467628351271
+  },
+  {
+    "outcome": "activities_completed",
+    "contrast": "anxious_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.1,
+    "ci90": [
+      -0.8500507214450224,
+      1.0500507214450223
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.754026929734403
+  },
+  {
+    "outcome": "activities_completed",
+    "contrast": "secure_anxious \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.4666666666666667,
+    "ci90": [
+      -0.5149930562296456,
+      1.448326389562979
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 2.8130635552438568
+  },
+  {
+    "outcome": "activities_completed",
+    "contrast": "secure_avoidant \u2212 secure_secure",
+    "n": 15,
+    "mean": 0.43333333333333335,
+    "ci90": [
+      -0.8087357650565641,
+      1.6754024317232308
+    ],
+    "cauchy_scale": 0.7071067811865476,
+    "bf01": 3.230424223322838
+  }
+]

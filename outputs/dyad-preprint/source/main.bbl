@@ -1,9 +1,18 @@
-\begin{thebibliography}{15}
+\begin{thebibliography}{19}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aron et~al.(1992)Aron, Aron, and Smollan]{aron1992}
+A.~Aron, E.~N. Aron, and D.~Smollan.
+\newblock {Inclusion of Other in the Self Scale} and the structure of
+  interpersonal closeness.
+\newblock \emph{Journal of Personality and Social Psychology}, 63\penalty0
+  (4):\penalty0 596--612, 1992.
+\newblock
+  \href{https://doi.org/10.1037/0022-3514.63.4.596}{doi:10.1037/0022-3514.63.4.596}.
 
 \bibitem[Benjamini and Hochberg(1995)]{bh1995}
 Y.~Benjamini and Y.~Hochberg.
@@ -51,6 +60,14 @@ H.~Goel and H.~Zhu.
 \newblock {Lifelong Sotopia}: Evaluating social intelligence of language agents
   over lifelong social interactions.
 \newblock \href{https://arxiv.org/abs/2506.12666}{arXiv:2506.12666}, 2025.
+
+\bibitem[Gosling et~al.(2003)Gosling, Rentfrow, and Swann]{gosling2003}
+S.~D. Gosling, P.~J. Rentfrow, and W.~B. Swann, Jr.
+\newblock A very brief measure of the {Big-Five} personality domains.
+\newblock \emph{Journal of Research in Personality}, 37\penalty0 (6):\penalty0
+  504--528, 2003.
+\newblock
+  \href{https://doi.org/10.1016/S0092-6566(03)00046-1}{doi:10.1016/S0092-6566(03)00046-1}.
 
 \bibitem[Gross(1998)]{gross1998}
 J.~J. Gross.
@@ -106,6 +123,23 @@ J.~S. Park, J.~C. O'Brien, C.~J. Cai, M.~R. Morris, P.~Liang, and M.~S.
 \newblock In \emph{Proceedings of the 36th Annual ACM Symposium on User
   Interface Software and Technology}, 2023.
 \newblock \href{https://arxiv.org/abs/2304.03442}{arXiv:2304.03442}.
+
+\bibitem[Rouder et~al.(2009)Rouder, Speckman, Sun, Morey, and
+  Iverson]{rouder2009}
+J.~N. Rouder, P.~L. Speckman, D.~Sun, R.~D. Morey, and G.~Iverson.
+\newblock Bayesian $t$ tests for accepting and rejecting the null hypothesis.
+\newblock \emph{Psychonomic Bulletin \& Review}, 16\penalty0 (2):\penalty0
+  225--237, 2009.
+\newblock
+  \href{https://doi.org/10.3758/PBR.16.2.225}{doi:10.3758/PBR.16.2.225}.
+
+\bibitem[Schuirmann(1987)]{schuirmann1987}
+D.~J. Schuirmann.
+\newblock A comparison of the two one-sided tests procedure and the power
+  approach for assessing the equivalence of average bioavailability.
+\newblock \emph{Journal of Pharmacokinetics and Biopharmaceutics}, 15\penalty0
+  (6):\penalty0 657--680, 1987.
+\newblock \href{https://doi.org/10.1007/BF01068419}{doi:10.1007/BF01068419}.
 
 \bibitem[Serapio-Garc{\'i}a et~al.(2025)Serapio-Garc{\'i}a, Safdari, Crepy,
   Sun, Fitz, Romero, Abdulhai, Faust, and Matari{\'c}]{serapio2025}

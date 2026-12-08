@@ -13,7 +13,7 @@ from dyad.simulation.actions import CONVERSATIONAL_ACTS, WINDOW_ACTIONS
 
 PROMPT_VERSIONS = {
     "agent_system": "1.0.0", "daily_plan": "1.0.0", "deliberation": "1.0.0", "turn": "1.0.0",
-    "appraisal": "1.0.0", "consolidation": "1.0.0", "forum_post": "1.0.0", "instrument": "1.0.0",
+    "appraisal": "1.0.0", "consolidation": "1.0.0", "forum_post": "1.0.0", "instrument": "1.1.0",
     "observer_coding": "1.0.0", "observer_weekly": "1.0.0", "benchmark_turn": "1.0.0", "judge": "1.0.0",
 }
 

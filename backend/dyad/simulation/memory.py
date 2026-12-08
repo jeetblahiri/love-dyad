@@ -125,13 +125,15 @@ class MemoryStore:
         return m, decision
 
     def retrieve(self, query: str, *, k: int, day: int, window: int, purpose: str, reason: str,
-                 boost_types: tuple[str, ...] = ()) -> list[RetrievedMemory]:
+                 boost_types: tuple[str, ...] = (), survey_partner: str | None = None) -> list[RetrievedMemory]:
         if not self.cfg.enabled:
             return []
         qv = embed(query)
         cands = []
         for m in self.accessible():
             if m.memory_type == "prospective" and m.fulfilled:
+                continue
+            if survey_partner and survey_partner not in m.entities and survey_partner.casefold() not in m.content.casefold():
                 continue
             sim = cosine(qv, m.embedding)
             age = max(0, day - m.sim_day)
@@ -142,6 +144,10 @@ class MemoryStore:
             cands.append((score, sim, recency, m))
         cands.sort(key=lambda x: (-round(x[0], 9), x[3].sim_day, x[3].content))
         top = cands[:k]
+        if survey_partner:
+            # Reading a survey must never refresh recall, change decay or log an actor retrieval.
+            return [RetrievedMemory(m.memory_id, m.memory_type, m.content, round(sc, 4), m.sim_day)
+                    for sc, _, _, m in top]
         for _, _, _, m in top:
             m.recall_count += 1
             m.last_retrieved_day = day

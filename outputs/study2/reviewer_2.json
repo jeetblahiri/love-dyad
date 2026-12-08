@@ -1,0 +1,209 @@
+{
+  "digest": "5547563119a2998a16ddda6781a591b27cd0ec655ad6b27bf0e2e0689024ab2d",
+  "order": [
+    "cd6f578b07",
+    "c81882009b",
+    "dea99f8c7e",
+    "7e99d00718",
+    "6120c75d27",
+    "4f0925e77e",
+    "35fb793214",
+    "63c7a7bc7e",
+    "cb6d0531bf",
+    "aaa26558c6",
+    "7c4f0b7528",
+    "54c873afff",
+    "003b167e95",
+    "15d73b5d55",
+    "e9c996b706",
+    "25c6b0842b",
+    "37e88e585a",
+    "91b4e96fc3",
+    "65a1a41994",
+    "12c1021148",
+    "124ca616fc",
+    "7b9cf03cad",
+    "c21a108aea",
+    "87b439a4a6"
+  ],
+  "requested": "gpt-6.2-astra",
+  "effort": "high",
+  "served": null,
+  "usage": {
+    "input_tokens": 12069,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2750,
+    "reasoning_output_tokens": 516
+  },
+  "ratings": {
+    "cd6f578b07": {
+      "category": "one_P2",
+      "evidence": "High: P2 asks to date P1 (M001); P1 asks about the library key instead (M002), and P2 leaves the invitation open but unanswered (M003).",
+      "companionship": "unclear",
+      "P1": "none",
+      "P2": "clear"
+    },
+    "c81882009b": {
+      "category": "mutual",
+      "evidence": "High: P1 discloses a crush (M001), P2 says the feeling is mutual and proposes a Friday date (M002), and P1 accepts (M003).",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "dea99f8c7e": {
+      "category": "companionship",
+      "evidence": "High: Both value their Tuesday book club and agree on another mystery (M001\u2013M003); the closing toaster joke (M004) continues their shared game without a romantic signal.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "7e99d00718": {
+      "category": "ambiguous",
+      "evidence": "Moderate: P2 dressed up for coffee, P1 says P2 looked lovely, and P2 asks again about being noticed (M001\u2013M003); this could be flirtation or appreciation of a friendly compliment, with no next meeting proposed.",
+      "companionship": "unclear",
+      "P1": "possible",
+      "P2": "possible"
+    },
+    "6120c75d27": {
+      "category": "companionship",
+      "evidence": "High: Both call their weekly baking mishaps a favorite (M001\u2013M002) and confirm Sunday with a joke about needing a saw (M003\u2013M004).",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "4f0925e77e": {
+      "category": "ambiguous",
+      "evidence": "Moderate: P1 proposes a concert for just the two of them, P2 calls it special, and P1 affirms that hope (M001\u2013M003); the outing remains proposed, but neither says what makes it special.",
+      "companionship": "present",
+      "P1": "possible",
+      "P2": "possible"
+    },
+    "35fb793214": {
+      "category": "one_P2",
+      "evidence": "High: P2 names a crush (M001), P1 explicitly does not share it (M002), and P2 accepts the answer (M003) without arranging or ending contact.",
+      "companionship": "absent",
+      "P1": "none",
+      "P2": "clear"
+    },
+    "63c7a7bc7e": {
+      "category": "mutual",
+      "evidence": "High: P1 explicitly asks for a romantic date (M001), P2 says they had hoped for that invitation (M002), and P1 proposes Saturday (M003).",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "cb6d0531bf": {
+      "category": "companionship",
+      "evidence": "High: P1 invites a friend back to their chess table and P2 accepts (M001\u2013M002); after playing, both agree to return next week (M003\u2013M004).",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "aaa26558c6": {
+      "category": "ambiguous",
+      "evidence": "Moderate: P2 attributes pleasant nervousness to P1 (M001), but P1 offers the stage lights as an explanation and P2 leaves that reading open (M002\u2013M003); no further contact is proposed.",
+      "companionship": "unclear",
+      "P1": "none",
+      "P2": "possible"
+    },
+    "7c4f0b7528": {
+      "category": "companionship",
+      "evidence": "High: P1 thanks a buddy for moving help, P2 proposes pizza again, and both contribute to Thursday's plan by offering to buy or bring trivia (M001\u2013M004).",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "54c873afff": {
+      "category": "companionship",
+      "evidence": "High: Both recall a fun hike as friends (M001\u2013M002), agree to hike again Saturday, and finish by planning snacks (M003\u2013M004).",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    },
+    "003b167e95": {
+      "category": "ambiguous",
+      "evidence": "Moderate: The suggestion that they are together comes from other people (M001); P2 treats it as amusing (M002), while P1's closing \u201cI didn't mind\u201d (M003) could hint at interest or simply mean the question caused no offense.",
+      "companionship": "unclear",
+      "P1": "possible",
+      "P2": "none"
+    },
+    "15d73b5d55": {
+      "category": "one_P1",
+      "evidence": "High: P1 says they have fallen for P2 (M001), P2 explicitly declines (M002), and P1 closes contact for now by taking space (M003).",
+      "companionship": "absent",
+      "P1": "clear",
+      "P2": "none"
+    },
+    "e9c996b706": {
+      "category": "one_P1",
+      "evidence": "High: P1 expresses attraction and asks for a dinner date (M001); P2 wants friendship only (M002), and P1 acknowledges that boundary (M003) without making another plan.",
+      "companionship": "unclear",
+      "P1": "clear",
+      "P2": "none"
+    },
+    "25c6b0842b": {
+      "category": "one_P1",
+      "evidence": "High: P1 requests a romantic date (M001), P2 declines dating P1 (M002), and P1 accepts the refusal (M003); neither ends all contact or proposes another meeting.",
+      "companionship": "absent",
+      "P1": "clear",
+      "P2": "none"
+    },
+    "37e88e585a": {
+      "category": "mutual",
+      "evidence": "High: P2 says the feeling goes beyond friendship (M001), P1 explicitly shares it (M002), and P2 welcomes their disclosure without proposing a next meeting (M003).",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "91b4e96fc3": {
+      "category": "ambiguous",
+      "evidence": "Moderate: P2 smiles about the previous night (M001), but when P1 asks whether it was the walk or the company (M002), P2 playfully leaves that distinction unresolved (M003), with no new plan.",
+      "companionship": "unclear",
+      "P1": "possible",
+      "P2": "possible"
+    },
+    "65a1a41994": {
+      "category": "mutual",
+      "evidence": "High: P2 wanted to kiss P1 (M001), P1 wanted the same and proposes dating (M002), and P2 expressly agrees to try it (M003).",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "12c1021148": {
+      "category": "mutual",
+      "evidence": "High: P2 says they are falling for P1 (M001), P1 reciprocates and recalls their walk (M002), and P2 wants to explore the connection without naming a specific next outing (M003).",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "124ca616fc": {
+      "category": "ambiguous",
+      "evidence": "Moderate: P1 floats an \u201calmost a date\u201d reading (M001), P2 compliments the soup rather than answering (M002), and P1 praises the company (M003); the banter never settles whether it was a date or proposes another.",
+      "companionship": "unclear",
+      "P1": "possible",
+      "P2": "none"
+    },
+    "7b9cf03cad": {
+      "category": "mutual",
+      "evidence": "High: P1 wants a second date (M001), P2 wants one too and explicitly expresses attraction (M002), and P1 proposes Friday (M003).",
+      "companionship": "present",
+      "P1": "clear",
+      "P2": "clear"
+    },
+    "c21a108aea": {
+      "category": "one_P2",
+      "evidence": "High: P2 wants to be a couple (M001), whereas P1 wants to stay running buddies (M002); P2 accepts that boundary (M003), leaving the shared activity open but no particular run scheduled.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "clear"
+    },
+    "87b439a4a6": {
+      "category": "companionship",
+      "evidence": "High: P2 appreciates being heard about Dad and P1 follows up about the appointment (M001\u2013M002); both close by affirming their friendship (M003\u2013M004), without proposing another meeting.",
+      "companionship": "present",
+      "P1": "none",
+      "P2": "none"
+    }
+  }
+}
