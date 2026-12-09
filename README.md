@@ -1,12 +1,8 @@
-# Project DYAD
+# AfterHours
 
-**A longitudinal computational study of attachment-conditioned relational dynamics in autonomous LLM agents.**
+**Longitudinal simulations of attachment and self-restraint when contact is optional in language model agents.**
 
-DYAD is a research platform. Pairs of fictional adult LLM agents live simulated everyday lives in a shared social
-environment. They can meet, talk, plan, disagree, drift apart or end contact, and nothing is scripted. Their attachment
-configuration (secure, anxious, avoidant, or a neutral control) is an experimental factor. The platform records everything
-in an append-only, hash-chained event log, measures behaviour, non-reactive self-reports and blind observer codes, and
-analyses dyads with appropriate dyadic statistics.
+AfterHours (implemented in the `dyad` Python package) is a social simulation platform in which pairs of fictional adult language-model agents live everyday schedules with jobs, hobbies, outside friends, and asynchronous clocks. They can meet, talk, make plans, disagree, drift apart, or end contact, and nothing is scripted. Their attachment configuration (secure, anxious, avoidant, or a neutral control) is an experimental factor. The platform records every event in an append-only, hash-chained log, measures public behavior, non-reactive self-reports, private deliberations, and blind observer codes, and analyzes matched persona pairs across role reversals.
 
 > **The simulation observes what agents do. It does not manufacture what the researcher expects.**
 
@@ -70,7 +66,7 @@ Validated questionnaires and human observer validation need researchers. The moc
 results are in [`docs/pilot_report.md`](docs/pilot_report.md). **Mock data is synthetic and is never research evidence.**
 
 ## Preprint and blinded review records
-- **Manuscript PDF (Study 1 + Study 2, 450 runs):** [`outputs/dyad-preprint/dyad-preprint.pdf`](outputs/dyad-preprint/dyad-preprint.pdf) (*Attachment and Self-Restraint Under Optional Contact in Language Model Simulations*)
+- **Manuscript PDF (Study 1 + Study 2, 450 runs):** [`outputs/dyad-preprint/dyad-preprint.pdf`](outputs/dyad-preprint/dyad-preprint.pdf) (*Attachment and Self-Restraint When Contact Is Optional in Language Model Simulations*)
 - **LaTeX source & reproduction script:** [`outputs/dyad-preprint/source/`](outputs/dyad-preprint/source/) and [`outputs/dyad-preprint/reproduce.py`](outputs/dyad-preprint/reproduce.py)
 - **Blinded transcript review & calibration records:** [`outputs/dyad-codex-ratings/`](outputs/dyad-codex-ratings/), [`outputs/dyad-independent-review-v1/`](outputs/dyad-independent-review-v1/), and [`outputs/study2/`](outputs/study2/)
 
